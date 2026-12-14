@@ -428,9 +428,9 @@ const easeOut=t=>1-Math.pow(1-t,3);
 const ICES=[
   // 좌석 (층마다 한 종류, 책상 줄)
   {id:"pc0",    name:"일반석 1시간",   seat:1,shape:"sand", avg:1200, pop:3.0,tier:0, c1:"#2f5fae",c2:"#dfe9ff",t:"#fff"},
-  {id:"pc1",    name:"게이밍석 1시간", seat:1,shape:"sand", avg:1800, pop:3.0,tier:1, c1:"#e2483d",c2:"#16141d",t:"#fff"},
-  {id:"pc2",    name:"커플석 1시간",   seat:1,shape:"sand", avg:2500, pop:3.0,tier:2, c1:"#ff6fae",c2:"#fff",t:"#fff"},
-  {id:"pc3",    name:"프로석 1시간",   seat:1,shape:"sand", avg:4000, pop:3.0,tier:3, c1:"#c9a227",c2:"#16141d",t:"#16141d"},
+  {id:"pc1",    name:"게이밍석 1시간", seat:1,shape:"sand", avg:1800, pop:3.0,tier:2, c1:"#e2483d",c2:"#16141d",t:"#fff"},
+  {id:"pc2",    name:"커플석 1시간",   seat:1,shape:"sand", avg:2500, pop:3.0,tier:3, c1:"#ff6fae",c2:"#fff",t:"#fff"},
+  {id:"pc3",    name:"프로석 1시간",   seat:1,shape:"sand", avg:4000, pop:3.0,tier:4, c1:"#c9a227",c2:"#16141d",t:"#16141d"},
   // 1층 간식
   {id:"sinrang",name:"신랑면",       shape:"cup",  avg:1500, pop:1.5,tier:0, c1:"#e2483d",c2:"#16141d",t:"#fff"},
   {id:"buldog", name:"불독볶음면",   shape:"cup",  avg:1800, pop:1.2,tier:0, c1:"#16141d",c2:"#e2483d",t:"#fff"},
@@ -438,43 +438,44 @@ const ICES=[
   {id:"cider",  name:"칠칠사이다",   shape:"pouch",avg:1500, pop:1.0,tier:0, c1:"#43a36b",c2:"#ffffff",t:"#fff"},
   {id:"hot7",   name:"핫세븐",       shape:"pouch",avg:1800, pop:1.1,tier:0, c1:"#ff8a1f",c2:"#16141d",t:"#fff"},
   {id:"shrimp", name:"새우깡깡",     shape:"sand", avg:1500, pop:1.0,tier:0, c1:"#e8913a",c2:"#ffe8b0",t:"#fff"},
-  {id:"poka",   name:"포카찹",       shape:"sand", avg:1800, pop:.9, tier:1, c1:"#f4d35e",c2:"#2f5fae",t:"#173a7a"},
-  {id:"hotbar", name:"핫바바",       shape:"bar",  avg:2000, pop:.9, tier:1, c1:"#b0455a",c2:"#f4d35e",t:"#fff"},
+  {id:"poka",   name:"포카찹",       shape:"sand", avg:1800, pop:.9, tier:2, c1:"#f4d35e",c2:"#2f5fae",t:"#173a7a"},
+  {id:"hotbar", name:"핫바바",       shape:"bar",  avg:2000, pop:.9, tier:2, c1:"#b0455a",c2:"#f4d35e",t:"#fff"},
   // 2층: 게이밍존
-  {id:"jjapa",  name:"짜파게리",     shape:"cup",  avg:1800, pop:1.2,tier:1, c1:"#3a2a20",c2:"#f4b63f",t:"#fff"},
-  {id:"king",   name:"킹뚜껑",       shape:"tub",  avg:2000, pop:1.0,tier:1, c1:"#ff7a1a",c2:"#fff",t:"#fff"},
-  {id:"monsta", name:"몬스타 에너지",shape:"pouch",avg:2500, pop:1.0,tier:1, c1:"#16141d",c2:"#7ee04a",t:"#7ee04a"},
-  {id:"turtle", name:"거북칩",       shape:"sand", avg:2000, pop:.9, tier:1, c1:"#6bbf59",c2:"#f4d35e",t:"#fff"},
-  {id:"semo",   name:"세모김밥",     shape:"sand", avg:1500, pop:1.0,tier:1, c1:"#ffffff",c2:"#2f9d85",t:"#16141d"},
+  {id:"jjapa",  name:"짜파게리",     shape:"cup",  avg:1800, pop:1.2,tier:2, c1:"#3a2a20",c2:"#f4b63f",t:"#fff"},
+  {id:"king",   name:"킹뚜껑",       shape:"tub",  avg:2000, pop:1.0,tier:2, c1:"#ff7a1a",c2:"#fff",t:"#fff"},
+  {id:"monsta", name:"몬스타 에너지",shape:"pouch",avg:2500, pop:1.0,tier:2, c1:"#16141d",c2:"#7ee04a",t:"#7ee04a"},
+  {id:"turtle", name:"거북칩",       shape:"sand", avg:2000, pop:.9, tier:2, c1:"#6bbf59",c2:"#f4d35e",t:"#fff"},
+  {id:"semo",   name:"세모김밥",     shape:"sand", avg:1500, pop:1.0,tier:2, c1:"#ffffff",c2:"#2f9d85",t:"#16141d"},
   // 3층: 커플석 · 카페
-  {id:"yuk",    name:"육캐장",       shape:"cup",  avg:1500, pop:1.0,tier:2, c1:"#b0455a",c2:"#ffcc2e",t:"#fff"},
-  {id:"honey",  name:"허니버터찹",   shape:"sand", avg:2000, pop:.9, tier:2, c1:"#ffcc2e",c2:"#fff6c4",t:"#5a2a00"},
-  {id:"ame",    name:"아이스 아메리카노",shape:"cup",avg:3000,pop:.9,tier:2, c1:"#3a2a20",c2:"#ffffff",t:"#fff"},
-  {id:"cheese", name:"치즈볼볼",     shape:"tub",  avg:3500, pop:.7, tier:2, c1:"#f4b63f",c2:"#fff1d0",t:"#5a2a00"},
+  {id:"yuk",    name:"육캐장",       shape:"cup",  avg:1500, pop:1.0,tier:3, c1:"#b0455a",c2:"#ffcc2e",t:"#fff"},
+  {id:"honey",  name:"허니버터찹",   shape:"sand", avg:2000, pop:.9, tier:3, c1:"#ffcc2e",c2:"#fff6c4",t:"#5a2a00"},
+  {id:"ame",    name:"아이스 아메리카노",shape:"cup",avg:3000,pop:.9,tier:3, c1:"#3a2a20",c2:"#ffffff",t:"#fff"},
+  {id:"cheese", name:"치즈볼볼",     shape:"tub",  avg:3500, pop:.7, tier:3, c1:"#f4b63f",c2:"#fff1d0",t:"#5a2a00"},
   // 4층: 프로게이머 라운지
-  {id:"chicken",name:"PC방 치킨",    shape:"tub",  avg:15000,pop:.4, tier:3, c1:"#e8913a",c2:"#fff1d0",t:"#fff"},
-  {id:"progam", name:"프로게이머 정식",shape:"tub",avg:8000, pop:.5, tier:3, c1:"#2f5fae",c2:"#ffcc2e",t:"#fff"},
-  {id:"fries",  name:"감자튀김 산",  shape:"cup",  avg:5000, pop:.7, tier:3, c1:"#e2483d",c2:"#ffcc2e",t:"#fff"},
+  {id:"chicken",name:"PC방 치킨",    shape:"tub",  avg:15000,pop:.4, tier:4, c1:"#e8913a",c2:"#fff1d0",t:"#fff"},
+  {id:"progam", name:"프로게이머 정식",shape:"tub",avg:8000, pop:.5, tier:4, c1:"#2f5fae",c2:"#ffcc2e",t:"#fff"},
+  {id:"fries",  name:"감자튀김 산",  shape:"cup",  avg:5000, pop:.7, tier:4, c1:"#e2483d",c2:"#ffcc2e",t:"#fff"},
   // 메가타워부터: 말도 안 되는 메뉴
-  {id:"jolaramen",name:"졸라맨 라면", shape:"cup",  avg:5000, pop:1.0,tier:4, c1:"#ffcc2e",c2:"#16141d",t:"#16141d"},
-  {id:"goldkey",name:"황금 키보드 쿠키",shape:"bar",avg:20000,pop:.25,tier:5, c1:"#c9a227",c2:"#fff6c4",t:"#fff"},
-  {id:"diamouse",name:"다이아 마우스 젤리",shape:"sand",avg:60000,pop:.15,tier:6,c1:"#b9f2ff",c2:"#ffffff",t:"#1a4a6a"},
-  {id:"spacer", name:"우주 라면",     shape:"cup",  avg:150000,pop:.1,tier:7, c1:"#1f2a5a",c2:"#c0c8d8",t:"#fff"},
-  {id:"goldpc", name:"졸라맨 황금 PC 케이크",shape:"tub",avg:500000,pop:.08,tier:8,c1:"#c9a227",c2:"#fff6c4",t:"#fff"}
+  {id:"jolaramen",name:"졸라맨 라면", shape:"cup",  avg:5000, pop:1.0,tier:5, c1:"#ffcc2e",c2:"#16141d",t:"#16141d"},
+  {id:"goldkey",name:"황금 키보드 쿠키",shape:"bar",avg:20000,pop:.25,tier:6, c1:"#c9a227",c2:"#fff6c4",t:"#fff"},
+  {id:"diamouse",name:"다이아 마우스 젤리",shape:"sand",avg:60000,pop:.15,tier:7,c1:"#b9f2ff",c2:"#ffffff",t:"#1a4a6a"},
+  {id:"spacer", name:"우주 라면",     shape:"cup",  avg:150000,pop:.1,tier:8, c1:"#1f2a5a",c2:"#c0c8d8",t:"#fff"},
+  {id:"goldpc", name:"졸라맨 황금 PC 케이크",shape:"tub",avg:500000,pop:.08,tier:9,c1:"#c9a227",c2:"#fff6c4",t:"#fff"}
 ];
 const ICE={};ICES.forEach((d,i)=>{d.i=i;d.cost=d.seat?0:r50(d.avg*.42);ICE[d.id]=d});
 const isSeat=id=>!!(ICE[id]&&ICE[id].seat);
 const seatOfFloor=f=>"pc"+Math.min(f,3);
 // 층마다 코너 이름 (그 층에 들어가는 좌석 · 간식의 tier)
 const FLOOR_NAMES=["일반석 · 라면 코너","게이밍존","커플석 · 카페존","프로게이머 라운지"];
-const floorOfIce=d=>Math.min(d.tier,3);
+const floorOfIce=d=>Math.min(Math.max(0,d.tier-1),3);   // 0단계(3평)는 1층 그대로, 그다음 단계부터 층이 하나씩
 
 /* ================= 리모델링 단계 =================
    리모델링할 때마다 무조건 더 넓어지고, 손님이 늘고, 2층 → 3층 → 4층이 생긴다. 그다음은 겁나 넓어진다 */
 const TIERS=[
-  {name:"골목 PC방",             floors:1,W:10,D:11,crowd:1,   cost:0},
-  {name:"2층 PC방",               floors:2,W:13,D:13,crowd:2.0, cost:150000},
-  {name:"3층 PC방 · 카페",        floors:3,W:16,D:15,crowd:3.2, cost:350000},
+  {name:"낡은 3평 PC방",          floors:1,W:4.2,D:3.4,crowd:.35,cost:0,tiny:true},
+  {name:"동네 PC방",              floors:1,W:10,D:11,crowd:1,   cost:60000},
+  {name:"2층 PC방",               floors:2,W:13,D:13,crowd:2.0, cost:250000},
+  {name:"3층 PC방 · 카페",        floors:3,W:16,D:15,crowd:3.2, cost:600000},
   {name:"4층 PC방 빌딩",          floors:4,W:19,D:17,crowd:4.8, cost:1000000},
   {name:"PC방 메가타워",          floors:4,W:24,D:19,crowd:7, cost:3000000},
   {name:"e스포츠 궁전",           floors:4,W:30,D:22,crowd:10,  cost:8000000},
@@ -496,6 +497,7 @@ const UPGRADES=[
   {id:"bigfz",ic:"📦",name:"간식 창고 확장",max:1,cost:()=>80000,desc:()=>"라면 · 음료 · 과자를 두 배로 쟁여 둘 수 있어요 (품절 걱정 끝)"},
   {id:"auto",ic:"🚚",name:"자동 발주",max:1,cost:()=>100000,desc:()=>"아침마다 빈 칸을 도매가로 알아서 채워요"},
   {id:"point",ic:"💳",name:"PC방 멤버십 카드",max:1,cost:()=>90000,desc:()=>"단골 게이머가 생겨요. 손님이 더 자주 와요"},
+  {id:"pcadd",ic:"💻",name:"중고 컴퓨터 한 대 더",max:1,cost:()=>25000,desc:lv=>lv?"컴퓨터 두 대! 3평 꽉 찼다 (더 늘리려면 리모델링)":"3평짜리에 컴퓨터가 딱 한 대... 옆자리에 중고 컴퓨터를 하나 더 놓아요"},
   {id:"gpu",ic:"🎮",name:"그래픽카드 업그레이드",max:3,cost:lv=>[80000,300000,1200000][lv]||1200000,desc:lv=>["","RTX 3060: 게임이 부드러워요","RTX 4090: 손님들이 '와 프레임 미쳤다!'","RTX 9090: 건너편이랑 똑같다! 손님 ↑↑"][lv]||"그래픽카드를 바꾸면 손님이 우리 PC방을 더 좋아해요 (3단계)"},
   {id:"guard",ic:"👮",name:"경비 아저씨",max:1,cost:()=>45000,desc:()=>"1층 입구에 경비 아저씨가 서 있다가 진상 손님이 오면 바로 달려가서 내보내요"}
 ];
@@ -1358,12 +1360,30 @@ function gameScreenCanvas(){
   x.fillStyle="rgba(0,0,0,.35)";x.fillRect(0,140,256,20);x.fillStyle="#ffcc2e";x.font="bold 14px sans-serif";x.fillText("LEVEL UP!  GG",80,155);
   return c;
 }
+
+/* 3평 PC방 배불뚝이 모니터 화면: 옛날 바탕화면 */
+function oldScreenCanvas(){
+  const c=mkCanvas(128,96),x=c.getContext("2d");x.fillStyle="#008080";x.fillRect(0,0,128,96);
+  [[8,8,"내 컴퓨터"],[8,34,"휴지통"],[8,60,"지뢰찾기"]].forEach(([a,b,t])=>{x.fillStyle="#ffffff";x.fillRect(a,b,12,10);x.fillStyle="#fff";x.font="8px sans-serif";x.fillText(t,a+16,b+9)});
+  x.fillStyle="#c0c0c0";x.fillRect(0,86,128,10);x.fillStyle="#16a34a";x.fillRect(2,87,22,8);x.fillStyle="#fff";x.font="bold 7px sans-serif";x.fillText("시작",6,94);
+  return c;
+}
+
+/* 오프닝: 교환 전 낡은 PC방 간판 (글자가 빠졌다) */
+function oldPcSignCanvas(){
+  const c=mkCanvas(1024,192),x=c.getContext("2d"),W=c.width,H=c.height;
+  x.fillStyle="#5a5f6a";x.fillRect(0,0,W,H);x.fillStyle="rgba(0,0,0,.25)";for(let i=0;i<14;i++)x.fillRect(seeded(i)*W,seeded(i+2)*H,40+seeded(i+4)*80,6);
+  tx(x,"대  박  P C  방",W/2,H*.46,92,"#e8e0c8",{stroke:"#2a2a33",lw:10});
+  x.fillStyle="rgba(90,95,106,.95)";x.fillRect(W*.37,H*.1,70,H*.7);   // 떨어진 글자 자리
+  tx(x,"24시 · 컴퓨터 1대 · 라면 있음",W/2,H*.85,28,"#ffcc2e",{stroke:"#2a2a33",lw:5});
+  return c;
+}
 /* ================= 가게 배치 (층마다) =================
    단위 m. 가게 앞 유리벽이 z=0, 안쪽이 -z, 바깥 길이 +z. 가운데가 x=0.
    냉동고는 서로·벽·계산대·키오스크·엘리베이터와 절대 겹치지 않게 칸을 나눠 놓고, validateLayout 으로 검사한다.
    rot: 냉동고 앞면(손님 쪽)이 바라보는 방향. 0 → +z, π/2 → +x, -π/2 → -x, π → -z */
 const CHEST={L:1.8,D:.86,H:.86}, UPRIGHT={L:1.0,D:.72,H:2.0};
-const AISLES=[1.4,1.45,1.5,1.55,1.7,1.9,2.0,2.1,2.2];
+const AISLES=[1.2,1.4,1.45,1.5,1.55,1.7,1.9,2.0,2.1,2.2];
 const front=rot=>[Math.sin(rot),Math.cos(rot)];          // 앞면 방향
 const along=rot=>[Math.cos(rot),-Math.sin(rot)];         // 긴 쪽 방향
 function fixRect(fx){const horiz=Math.abs(Math.sin(fx.rot))<.5,hl=fx.L/2,hd=fx.D/2;
@@ -1372,7 +1392,8 @@ const rectsOverlap=(a,b,g=0)=>a[0]<b[2]+g&&b[0]<a[2]+g&&a[1]<b[3]+g&&b[1]<a[3]+g
 
 function makeLayout(tier){
   const TD=TIERS[tier],W=TD.W,D=TD.D,A=AISLES[tier],floors=[];
-  for(let f=0;f<TD.floors;f++)floors.push(makeFloor(tier,f,W,D,A,TD.floors));
+  if(TD.tiny)floors.push(makeTinyFloor(W,D));
+  else for(let f=0;f<TD.floors;f++)floors.push(makeFloor(tier,f,W,D,A,TD.floors));
   assignSkus(tier,floors);
   return {tier,W,D,floors};
 }
@@ -1428,6 +1449,22 @@ function makeFloor(tier,f,W,D,A,nf){
       const cx=fx.x+ax*s,cz=fx.z+az*s,reach=fx.D/2+.5;
       L.secs.push({fx:fi,k,f,cx,cz,rot:fx.rot,type:fx.type,w:fx.L/n,ax:cx+fx_*reach,az:cz+fz_*reach,sku:null,shown:-1});
     }});
+  return L;
+}
+/* 0단계: 낡은 3평 PC방 (계산대 · 문 · 오른쪽 벽에 책상 하나, 컴퓨터는 처음엔 한 대) */
+function makeTinyFloor(W,D){
+  const L={f:0,W,D,y0:0,fixtures:[],secs:[],rects:[],staff:[],kiosks:[],queue:[],tiny:true};
+  L.elev={x0:-W/2,x1:-W/2+1.2,z0:-D,z1:-D+.02,doors:[],wait:{x:0,z:-1.5},store:true};
+  const cx=-W/2+1.25;L.counter={cx,z0:-1.95,z1:-1.25,x0:cx-1.2,x1:cx+1.2};
+  L.rects.push([cx-1.2,-1.95,cx+1.2,-1.25,"counter"]);
+  L.cashier={x:cx,z:-2.55};L.pay={x:cx+.55,z:-.75};L.queue.push({x:cx+1.25,z:-.62});
+  L.door={x0:W/2-1.25,x1:W/2-.15,x:W/2-.7};
+  L.staff.push([-W/2,-D,cx+1.32,-1.25]);
+  const fx={type:"chest",x:W/2-.02-CHEST.D/2,z:-D+.06+CHEST.L/2,rot:-Math.PI/2,L:CHEST.L,D:CHEST.D,H:CHEST.H,f:0};fx.rect=fixRect(fx);
+  L.fixtures.push(fx);L.rects.push([...fx.rect,"fz"]);
+  const [ax,az]=along(fx.rot),[fx_,fz_]=front(fx.rot);
+  for(let k=0;k<2;k++){const s=(k-.5)*fx.L/2,c1=fx.x+ax*s,c2=fx.z+az*s,reach=fx.D/2+.5;
+    L.secs.push({fx:0,k,f:0,cx:c1,cz:c2,rot:fx.rot,type:"chest",w:fx.L/2,ax:c1+fx_*reach,az:c2+fz_*reach,sku:null,shown:-1})}
   return L;
 }
 /* 층마다 그 층 코너의 아이스크림을 칸에 나눠 담는다 (인기 많은 건 칸을 더 많이, 같은 건 붙여서) */
@@ -1583,6 +1620,7 @@ function initThree(){
   MAT.lamp=new T.MeshBasicMaterial({color:0xffffff});
   MAT.glow=new T.MeshBasicMaterial({color:0xeaf8ff});
   MAT.screen=new T.MeshBasicMaterial({map:toTex(gameScreenCanvas()),toneMapped:false});
+  MAT.screenOld=new T.MeshBasicMaterial({map:toTex(oldScreenCanvas()),toneMapped:false});
   buildSky();buildLights();buildStreet();buildRival();
 }
 function buildSky(){
@@ -1775,7 +1813,7 @@ function buildFloor(L,LY){
   const place=(geo,mat,list,ox=0,oy=0,oz=0)=>{if(!list.length)return null;const im=new T.InstancedMesh(geo,mat,list.length);const q=new T.Quaternion(),s=new T.Vector3(1,1,1),p=new T.Vector3();
     list.forEach((fx,i)=>{q.setFromAxisAngle(new T.Vector3(0,1,0),fx.rot);p.set(fx.x,oy,fx.z);M.compose(p,q,s);im.setMatrixAt(i,M)});im.frustumCulled=false;g.add(im);return im};
   F.chestMesh=place(tmpl.chest,MAT.vc,chests);F.chestList=chests;
-  place(tmpl.chestGlass,MAT.screen,chests);
+  placeSeats(F);
   F.upMesh=place(tmpl.upright,MAT.vc,ups);F.upList=ups;
   place(tmpl.upGlow,MAT.glow,ups);
   place(tmpl.upGlass,MAT.glassDoor,ups);
@@ -1800,20 +1838,13 @@ function buildFloor(L,LY){
 let TMPL=null;
 function freezerTemplates(){
   if(TMPL)return TMPL;
-  // PC 책상 (자리 2개): 책상 · 모니터 2대 · 키보드 · 칸막이 · 본체 · 의자
+  // PC 책상 판 (자리 2개짜리). 모니터 · 의자는 자리마다 따로 (seatTemplates)
   const {L,D}=CHEST,c=new GB(),dy=.74;
-  c.box(0,dy,0,L,.04,D,0,"#3a3f4c");                                          // 책상 판
-  [-L/2+.04,L/2-.04].forEach(x=>c.box(x,dy/2,0,.05,dy,D-.04,0,"#2a2e38"));     // 다리
-  c.box(0,dy/2,-D/2+.03,L-.1,dy-.06,.03,0,"#2a2e38");                         // 뒤판
-  c.box(0,dy+.2,-D/2+.06,.03,.4,D*.55,0,"#55607a");                           // 가운데 칸막이
-  [-1,1].forEach(k=>{const x=k*L/4;
-    c.box(x,dy+.36,-D/2+.16,.62,.38,.04,0,"#16141d");                         // 모니터 테두리
-    c.box(x,dy+.1,-D/2+.2,.06,.18,.05,0,"#16141d");c.box(x,dy+.025,-D/2+.22,.24,.02,.16,0,"#16141d");
-    c.box(x,dy+.03,.08,.44,.02,.15,0,"#22252e");c.box(x+.33,dy+.03,.1,.06,.02,.1,0,"#22252e");   // 키보드 · 마우스
-    c.box(x+k*.28,.24,-.05,.2,.44,.42,0,"#22252e");c.box(x+k*.28,.4,.165,.12,.02,.004,0,"#43d17f",null,null,false,"f");  // 본체 + 불빛
-    const cz=D/2+.34;c.box(x,.44,cz,.46,.07,.44,0,"#e2483d");c.box(x,.74,cz+.21,.46,.56,.06,0,"#e2483d");c.box(x,.22,cz,.06,.44,.06,0,"#16141d");c.box(x,.03,cz,.4,.04,.4,0,"#16141d");   // 게이밍 의자
-  });
-  const cg=new GB();[-1,1].forEach(k=>cg.box(k*L/4,dy+.36,-D/2+.185,.56,.32,.005,0,"#ffffff",null,null,false,"f"));   // 화면
+  c.box(0,dy,0,L,.04,D,0,"#3a3f4c");
+  [-L/2+.04,L/2-.04].forEach(x=>c.box(x,dy/2,0,.05,dy,D-.04,0,"#2a2e38"));
+  c.box(0,dy/2,-D/2+.03,L-.1,dy-.06,.03,0,"#2a2e38");
+  c.box(0,dy+.2,-D/2+.06,.03,.4,D*.55,0,"#55607a");
+  const cg=new GB();cg.box(0,0,0,.01,.01,.01,0,"#000");
   // 세운 냉동고
   const u=new GB(),U=UPRIGHT;
   u.box(0,.12,0,U.L,.24,U.D,0,"#5a5f6a");u.box(0,1.88,0,U.L,.24,U.D,0,"#2f5fae");
@@ -1824,6 +1855,38 @@ function freezerTemplates(){
   const ugl=new GB();ugl.plane(0,1.0,U.D/2-.005,U.L-.08,1.48,0,[0,0,1,1]);
   TMPL={chest:c.geo(),chestGlass:cg.geo(),upright:u.geo(),upGlow:ug.geo(),upGlass:ugl.geo()};
   return TMPL;
+}
+// 자리 하나: 모니터 · 키보드 · 본체 · 의자 (old: 3평 PC방의 배불뚝이 모니터 · 낡은 의자)
+const SEAT_T={};
+function seatTemplates(old){
+  const k=old?"old":"new";if(SEAT_T[k])return SEAT_T[k];
+  const D=CHEST.D,dy=.74,c=new GB(),sc=new GB(),cz=D/2+.34;
+  if(old){
+    c.box(0,dy+.24,-D/2+.32,.46,.4,.42,0,"#d8d0b8");c.box(0,dy+.02,-D/2+.32,.3,.04,.26,0,"#c8c0a8");
+    c.box(0,dy+.03,.1,.44,.03,.16,0,"#e2dccb");c.box(-.3,.24,-.05,.18,.44,.4,0,"#d8d0b8");
+    c.box(0,.44,cz,.44,.06,.42,0,"#6b4a2b");c.box(0,.72,cz+.2,.44,.5,.05,0,"#5a3a1a");c.box(0,.22,cz,.05,.44,.05,0,"#333");c.box(0,.03,cz,.36,.04,.36,0,"#333");
+    sc.box(0,dy+.25,-D/2+.32+.212,.36,.28,.004,0,"#ffffff",null,null,false,"f");
+  }else{
+    c.box(0,dy+.36,-D/2+.16,.62,.38,.04,0,"#16141d");
+    c.box(0,dy+.1,-D/2+.2,.06,.18,.05,0,"#16141d");c.box(0,dy+.025,-D/2+.22,.24,.02,.16,0,"#16141d");
+    c.box(-.04,dy+.03,.08,.44,.02,.15,0,"#22252e");c.box(.3,dy+.03,.1,.06,.02,.1,0,"#22252e");
+    c.box(-.3,.24,-.05,.18,.44,.42,0,"#22252e");c.box(-.3,.4,.165,.12,.02,.004,0,"#43d17f",null,null,false,"f");
+    c.box(0,.44,cz,.46,.07,.44,0,"#e2483d");c.box(0,.74,cz+.21,.46,.56,.06,0,"#e2483d");c.box(0,.22,cz,.06,.44,.06,0,"#16141d");c.box(0,.03,cz,.4,.04,.4,0,"#16141d");
+    sc.box(0,dy+.36,-D/2+.185,.56,.32,.005,0,"#ffffff",null,null,false,"f");
+  }
+  return SEAT_T[k]={seat:c.geo(),screen:sc.geo()};
+}
+// 3평 PC방: 컴퓨터는 산 만큼만 (처음 한 대, 중고 한 대 더)
+const seatOn=s=>!(W3.LY&&W3.LY.floors[s.f]&&W3.LY.floors[s.f].tiny&&s.k>=1+lvOf("pcadd"));
+function placeSeats(F){
+  const secs=F.L.secs.filter(s=>s.type==="chest"),T2=seatTemplates(!!F.L.tiny);F.seatSecs=secs;if(!secs.length)return;
+  F.seatMesh=new T.InstancedMesh(T2.seat,MAT.vc,secs.length);F.seatScr=new T.InstancedMesh(T2.screen,F.L.tiny?MAT.screenOld:MAT.screen,secs.length);
+  [F.seatMesh,F.seatScr].forEach(m=>{m.frustumCulled=false;F.g.add(m)});refreshSeats(F);
+}
+function refreshSeats(F){
+  if(!F.seatMesh)return;const M=new T.Matrix4(),q=new T.Quaternion(),p=new T.Vector3(),Y=new T.Vector3(0,1,0);
+  F.seatSecs.forEach((s,i)=>{const on=seatOn(s);q.setFromAxisAngle(Y,s.rot);p.set(s.cx,0,s.cz);M.compose(p,q,new T.Vector3(on?1:0,on?1:0,on?1:0));F.seatMesh.setMatrixAt(i,M);F.seatScr.setMatrixAt(i,M)});
+  F.seatMesh.instanceMatrix.needsUpdate=true;F.seatScr.instanceMatrix.needsUpdate=true;
 }
 function buildElevator(g,b,L){
   const E=L.elev,zf=E.z1,store=E.store;
@@ -1878,7 +1941,7 @@ function drawPosScreen(total,count){
 const SHAPE={bar:[.085,.24,.028],pouch:[.09,.22,.04],sand:[.13,.2,.04],cone:[.1,.24,.075],cup:[.12,.12,.075],tub:[.2,.2,.12]};
 function secSlots(sec,d){
   const [a,bd]=SHAPE[d.shape];
-  if(sec.type==="chest"){const cols=Math.floor(.84/(a+.012)),rows=Math.max(1,Math.floor(.7/(bd+.02)));return {cols,rows,n:Math.min(cols*rows,state.tier>=5?10:18)}}
+  if(sec.type==="chest"){const cols=Math.floor(.84/(a+.012)),rows=Math.max(1,Math.floor(.7/(bd+.02)));return {cols,rows,n:Math.min(cols*rows,state.tier>=6?10:18)}}
   const cols=Math.floor(.9/(a+.015));return {cols,rows:3,n:cols*3};
 }
 // 아이스크림 한 종류를 가게에 쟁여 둘 수 있는 양 (리모델링할수록, 냉동고 확장하면 두 배)
@@ -1891,7 +1954,8 @@ function rebuildFloorItems(F){
   const totalSecs=skuSections();
   L.secs.forEach((s,si)=>{
     const d=ICE[s.sku];if(!d)return;
-    if(d.seat){   // PC 자리: 모니터 위에 요금표만
+    if(d.seat){   // PC 자리: 모니터 위에 요금표만 (아직 안 산 컴퓨터 자리는 비워 둔다)
+      if(!seatOn(s)){s.shown=0;return}
       const [fx,fz]=front(s.rot);s.shown=1;
       gl.plane(s.cx-fx*(CHEST.D/2-.2),.74+.66,s.cz-fz*(CHEST.D/2-.2),.6,.24,s.rot,labelUV(d.i));return}
     const share=clamp(state.stock[d.id]/Math.max(1,capPer()),0,1);
@@ -1919,7 +1983,10 @@ function rebuildFloorItems(F){
 }
 // 아이스크림마다 가게 전체 칸 수
 function skuSections(){const o={};W3.LY.floors.forEach(L=>L.secs.forEach(s=>{o[s.sku]=(o[s.sku]||0)+1}));return o}
-function skuCapacity(id){return isSeat(id)?0:(skuSections()[id]||0)?capPer():0}
+function skuCapacity(id){
+  if(isSeat(id))return 0;
+  if(W3.LY&&W3.LY.floors[0].tiny)return ICE[id].tier===0?12*(hasUp("bigfz")?2:1):0;   // 3평: 계산대 옆 간식 바구니
+  return (skuSections()[id]||0)?capPer():0}
 function markItemsDirty(id){W3.floors.forEach(F=>{if(!id||F.L.secs.some(s=>s.sku===id))F.dirty=true})}
 let ITEM_T=0;
 function stepItems(dt){
@@ -2201,7 +2268,7 @@ const PLAYER={x:0,z:0,f:0,yaw:Math.PI,pitch:-.35,keys:{},walkT:0,speed:0,stick:{
     f+=-this.stick.y;r+=this.stick.x;
     this.yaw+=((k.arrowleft?1:0)-(k.arrowright?1:0))*1.9*s;
     const len=Math.hypot(f,r);if(len>1){f/=len;r/=len}
-    const sp=(k.shift?3.6:2.3)*Math.min(1,len)*(W3.LY.tier>=4?1.25:1);
+    const sp=(k.shift?3.6:2.3)*Math.min(1,len)*(W3.LY.tier>=5?1.25:1);
     this.speed+=((len>.05?1:0)-this.speed)*Math.min(1,dt*.012);
     if(len>.05){
       const sy=Math.sin(this.yaw),cy=Math.cos(this.yaw);
@@ -2393,7 +2460,7 @@ addEventListener("blur",()=>{PLAYER.keys={}});
 /* ================= 장사의 셈: 가격 · 건너편 가게 · 날씨 · 손님 수 · 재고 =================
    지나가는 사람은 두 가게의 '싸다 지수'를 비교해서 고른다. 비싸면 사람이 안 온다.
    싸다 지수 = 인기 많은 아이스크림일수록 크게 쳐서, 동네 평균가보다 몇 % 싼가 */
-const rivalSells=d=>d.tier<=2;                         // 건너편은 3층 코너(컵·통)까지만 판다
+const rivalSells=d=>d.tier<=3;                         // 건너편은 3층 코너(컵·통)까지만 판다
 const rivalPrice=id=>state.rival.prices[id]||r50(ICE[id].avg);
 const refPrice=d=>rivalSells(d)?Math.min(d.avg,rivalPrice(d.id)):d.avg;   // 손님 머릿속 '적당한 값'
 const marginOf=id=>state.prices[id]-ICE[id].cost;
@@ -2441,7 +2508,7 @@ function newRivalDay(){
     // 건너편 체력: 손님을 뺏기고 값을 깎을수록 줄어든다 (뒤에 온 가게일수록 튼튼)
     // 우리 가게가 4층 빌딩이 되기 전에는 장사만으로는 35%까지만 (돌·진상짓으로는 더 떨어진다)
     const hp0=R.hp==null?100:R.hp;
-    R.hp=clamp(hp0+(((1-share)-.5)*36-R.cut*40)/(1+.2*lv),Math.min(hp0,state.tier>=3?0:35),100);
+    R.hp=clamp(hp0+(((1-share)-.5)*36-R.cut*40)/(1+.2*lv),Math.min(hp0,state.tier>=4?0:35),100);
   }
   const lv=rivalLv();   // 뒤에 온 가게일수록 기본값이 싸다
   ICES.forEach(d=>{let b=R.base[d.id];if(b==null)b=rand(.92,1.03)-.02*lv;b=clamp(b+rand(-.035,.035),.86-.02*lv,1.05-.015*lv);R.base[d.id]=b});
@@ -2469,7 +2536,7 @@ function shopperRate(){   // 실제 1분에 지나가는 사람 수
   const h=state.min/60,curve=.55+.45*Math.sin(clamp((h-10)/12,0,1)*Math.PI)+(h>18.5&&h<20.5?.25:0);
   return 22*tierDef().crowd*weatherMult()*curve;
 }
-const maxInStore=()=>Math.min(110,30+15*tierDef().floors+8*state.tier);
+const maxInStore=()=>tierDef().tiny?3+lvOf("pcadd"):Math.min(110,30+15*tierDef().floors+8*state.tier);
 
 /* ---------- 재고 ---------- */
 function restockCost(id){return Math.max(0,skuCapacity(id)-state.stock[id])*ICE[id].cost}
@@ -2548,6 +2615,7 @@ function spawnShopper(){
   const M=shareModel(),r=Math.random();
   if(r<M.me){
     if(CUST.filter(c=>!c.staff).length>=maxInStore()){state.today.full=(state.today.full||0)+1;return}
+    if(!freeSeats()){state.today.full=(state.today.full||0)+1;spawnWalker(false);return}   // 자리가 다 찼으면 그냥 지나간다
     if(Math.random()<.052&&CUST.filter(c=>c.jin&&!c.caught).length<2)spawnCustomer(pick(Object.keys(JIN)));else spawnCustomer();
   }else if(r<M.me+M.rv){state.today.rival++;spawnWalker(true)}
   else{state.today.pass++;spawnWalker(false)}
@@ -2639,7 +2707,7 @@ function nextShop(C){
   const w=C.list.shift();
   if(isSeat(w.sku)){   // 빈 PC 자리를 찾아서 바로 찜
     const L=W3.LY.floors[C.f],p=C.obj.position;let best=null,bd=1e9;
-    L.secs.forEach(s=>{if(s.sku!==w.sku||s.busy)return;const d=Math.hypot(s.ax-p.x,s.az-p.z);if(d<bd){bd=d;best=s}});
+    L.secs.forEach(s=>{if(s.sku!==w.sku||s.busy||!seatOn(s))return;const d=Math.hypot(s.ax-p.x,s.az-p.z);if(d<bd){bd=d;best=s}});
     if(!best){say(C,pick(["자리가 없잖아!","만석이네... 건너편 가야지","PC방이 왜 이렇게 좁아!"]),"bad",2600);state.today.full=(state.today.full||0)+1;C.sat-=.25;nextShop(C);return}
     best.busy=C;C.want=w;C.sec=best;C.state="toSec";setPath(C,best.ax,best.az);return}
   const sec=nearestSec(C,w.sku);
@@ -2672,6 +2740,7 @@ function browseDone(C){
 function freeKiosk(f){const L=W3.LY.floors[f];return L.kiosks.find(k=>k.on&&!k.user)||null}
 function checkout(C){
   C.want=null;
+  if(W3.LY.floors[0].tiny&&!C.spy&&!C.jin)counterSnacks(C);
   if(!C.cart.length){if(Math.random()<.6)say(C,pick(["살 게 없네","건너편 가 볼까","다음에 올게요"]),"bad");C.sat-=.1;leave(C);return}
   const k=freeKiosk(C.f);
   if(k){k.user=C;C.kiosk=k;C.state="toKiosk";setPath(C,k.ux,k.uz);return}
@@ -2982,6 +3051,15 @@ function standUp(C){
   C.cart.push({sku:d.id,qty:hrs});
   nextShop(C);
 }
+
+// 빈 PC 자리 수 (찜한 자리는 빼고)
+function freeSeats(){let n=0;W3.LY.floors.forEach(L=>L.secs.forEach(s=>{if(s.type==="chest"&&isSeat(s.sku)&&!s.busy&&seatOn(s))n++}));return n}
+// 3평 PC방: 계산대 옆 바구니에서 라면 · 음료를 집는다
+function counterSnacks(C){
+  const pool=ICES.filter(d=>!d.seat&&d.tier===0&&state.stock[d.id]>0);let n=randInt(0,2);
+  while(n-->0&&pool.length){const d=pick(pool);if(Math.random()<buyChance(d)){state.stock[d.id]--;const o=C.cart.find(c=>c.sku===d.id);if(o)o.qty++;else C.cart.push({sku:d.id,qty:1})}
+    else{state.today.expensive++;if(Math.random()<.5)say(C,`${d.name} ${state.prices[d.id].toLocaleString("ko-KR")}원? 비싸...`,"bad")}}
+}
 /* ================= 1층 계산대: 바코드 찍기 → 결제 =================
    손님이 아이스크림을 계산대에 한 줄로 올려놓는다 (칸이 정해져 있어서 겹치지 않는다).
    누르면 내 손이 집어서 스캐너에 삐빅 → 봉투로 쏙. 다 찍으면 카드(자동) 또는 현금(거스름돈) */
@@ -3288,12 +3366,12 @@ function renderStockTab(B){
   $("stAll").onclick=()=>{restockAll();renderMenu()};
 }
 function upCost(u){return r50(u.cost(lvOf(u.id)))}
-function kioskMax(){return 2*tierDef().floors}
+function kioskMax(){return tierDef().tiny?0:2*tierDef().floors}
 function renderUpTab(B){
   const sl=spyLeft(),sc=spyCost(),down=state.rival.broke||(state.rival.hp??100)<=0;
   const spy=`<div class="up spy"><span class="ic">🕵</span><div><b>스파이 보내기</b> <small class="lv">오늘 ${sl}/${SPY_MAX}번</small><small>길 건너 ${esc(rivalDef().short)}에 몰래 들어가서 장난치고 와요 (체력 ↓, 손님 ↓). 4번에 1번은 들켜요</small></div>
     <button class="btn sm" type="button" id="upSpy" ${state.money<sc||!sl||down?"disabled":""}>${sl?won(sc):"내일 또"}</button></div>`;
-  B.innerHTML=`<div class="ups scroll">${spy}${UPGRADES.map(u=>{const lv=lvOf(u.id),maxed=lv>=u.max,cost=upCost(u),km=u.id==="kiosk"&&lv>=kioskMax()&&!maxed;
+  B.innerHTML=`<div class="ups scroll">${spy}${UPGRADES.filter(u=>u.id!=="pcadd"||state.tier===0).map(u=>{const lv=lvOf(u.id),maxed=lv>=u.max,cost=upCost(u),km=u.id==="kiosk"&&lv>=kioskMax()&&!maxed;
     return `<div class="up ${maxed||(u.max===1&&lv)?"own":""}"><span class="ic">${u.ic}</span><div><b>${esc(u.name)}</b> ${u.max>1&&lv?`<small class="lv">${lv}${u.id==="gpu"?"단계":"대"}</small>`:""}<small>${esc(u.desc(lv))}${km?" · 리모델링하면 더 놓을 수 있어요":""}</small></div>
       ${maxed||(u.max===1&&lv)?`<span>✅</span>`:`<button class="btn sm" type="button" data-u="${u.id}" ${state.money<cost||km?"disabled":""}>${won(cost)}</button>`}</div>`}).join("")}</div>`;
   B.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>buyUpgrade(b.dataset.u));
@@ -3305,6 +3383,7 @@ function buyUpgrade(id){
   if(id==="kiosk"){placeKiosks();const k=kioskSpots()[lvOf("kiosk")-1];toast(`🖥 키오스크 설치 완료! (${k?k.f+1:1}층)`);
     if(lvOf("kiosk")===1)setTimeout(()=>Talk.say("이제 손님이 스스로 바코드 찍고 결제해! 나는 가격이랑 재고만 신경 쓰면 돼","wink"),400)}
   else if(id==="bigfz"){markItemsDirty();toast("간식 창고가 두 배로 커졌어요! 발주해서 채워요")}
+  else if(id==="pcadd"){W3.floors.forEach(refreshSeats);markItemsDirty();toast("💻 중고 컴퓨터 설치 완료! 이제 두 대다!")}
   else if(id==="guard"){ensureGuard();toast("👮 경비 아저씨 출근! 1층 입구에 서 있어요")}
   else toast(`${u.ic} ${u.name} 완료!`);
   updateHud();renderMenu();
@@ -3349,8 +3428,9 @@ function doRemodel(){
   },1500);
   setTimeout(()=>{$("build").hidden=true;GAME.building=false;Snd.fanfare();banner(tierDef().name,tierDef().floors>1?`${tierDef().floors}층까지!`:"");
     const lines=[{text:`짜잔! ${tierDef().name}! 손님이 더 많이 올 거야!`,mood:"wink"}];
-    if(state.tier===1)lines.push({text:"2층이 생겼어! 오른쪽 아래 층 버튼이나 안쪽 엘리베이터로 오갈 수 있어. 1층 계산대에 손님이 오면 1F 버튼이 반짝여!",mood:"happy"});
-    if(state.tier>=1&&!lvOf("kiosk"))lines.push({text:"층이 많으면 혼자 계산하기 힘들어... 사장님 메뉴에서 무인결제 키오스크를 사자!",mood:"sweat"});
+    if(state.tier===1)lines.push({text:"3평 탈출!! 이제 컴퓨터가 잔뜩 있는 진짜 PC방이다! 뒷벽 냉장고에 라면 · 음료도 놓았어",mood:"happy"});
+    if(state.tier===2)lines.push({text:"2층이 생겼어! 오른쪽 아래 층 버튼이나 안쪽 엘리베이터로 오갈 수 있어. 1층 계산대에 손님이 기다리면 1F 버튼이 반짝여",mood:"happy"});
+    if(state.tier>=2&&!lvOf("kiosk"))lines.push({text:"층이 많으면 혼자 계산하기 힘들어... 사장님 메뉴에서 무인결제 키오스크를 사자!",mood:"sweat"});
     Talk.tell(lines);updateHud();save();
   },3400);
 }
@@ -3414,18 +3494,18 @@ function showReport(){
 /* ================= 오프닝 (12장면): 한겨울, 아이스크림 가게 → PC방 =================
    진짜 같은 3D 길거리 · PC방 안 위에 낙서 졸라맨들. 장면마다 카메라와 움직임이 정해져 있다 */
 const OPENING=[
-  {id:"snow",  ms:5400,text:"12월, 영하 15도. 졸라맨 아이스크림 할인점... 오늘 손님 0명. 졸라맨은 눈사람이 되어 가고 있다."},
+  {id:"snow",  ms:5400,text:"12월, 영하 15도. 길 건너 졸라맨 아이스크림 할인점... 오늘 손님 0명. 졸라맨은 눈사람이 되어 가고 있다."},
   {id:"sale",  ms:5600,text:"졸라맨: \"아이스크림 1+1!! 아니 1+10!!!\" ...지나가던 비둘기도 안 쳐다본다."},
-  {id:"smell", ms:5400,text:"그때 어디선가 따뜻한 바람과... 라면 냄새가 솔솔~ 졸라맨이 냄새를 따라 둥둥 떠간다."},
-  {id:"inside",ms:5800,text:"도착한 곳은 PC방! 따뜻하다... 키보드 소리, 라면 냄새, 그리고 \"야!! 정글 뭐해!!\""},
-  {id:"one",   ms:5200,text:"졸라맨: \"몸만 녹이고 갈 거야... 아니 딱 한 판만 하고 가야지~\""},
-  {id:"days",  ms:6000,text:"...그리고 3일 뒤. \"한 판만... 한 판만 더...\" (72시간째, 다크서클이 턱까지 내려옴)"},
-  {id:"bill",  ms:6000,text:"PC방 사장: \"손님, 72시간에 라면 41개, 콜라 23캔. 합계 9만 8천 원입니다.\""},
-  {id:"faint", ms:5000,text:"졸라맨의 지갑에는... 300원. (또?) 졸라맨, 그대로 바닥에 납작."},
-  {id:"deal",  ms:6200,text:"PC방 사장: \"돈 없으면... 손님 아이스크림 가게 사장이죠? 나 PC방 접고 따뜻한 하와이 가려는데, 가게 바꿀래요?\""},
-  {id:"swap",  ms:5400,text:"교환 완료! 아이스크림 가게 열쇠 ↔ PC방 열쇠. PC방 사장: \"알로하~ 라면 물은 550ml야!\""},
-  {id:"rival", ms:6000,text:"그런데 길 건너 간판이 바뀐다. '빙하 PC방'?! 펭귄: \"꽥! 나도 PC방 차렸다! 우리 그래픽카드는 RTX 9090이다!\""},
-  {id:"pov",   ms:5400,text:"졸라맨: \"라면 맛이랑 50원 싼 요금으로 이긴다!\" 첫 손님 입장! 이제부터 졸라맨의 눈으로! 내 손 보이지? ㅋㅋ"}
+  {id:"smell", ms:5400,text:"그때 길 건너에서 따뜻한 바람과... 라면 냄새가 솔솔~ 졸라맨이 냄새를 따라 둥둥 떠간다."},
+  {id:"inside",ms:6200,text:"도착한 곳은... 3평짜리 낡은 PC방. 컴퓨터는 딱 한 대. 그것도 배불뚝이 모니터. 사장님은 졸고 있다."},
+  {id:"one",   ms:5200,text:"졸라맨: \"몸만 녹이고 갈 거야... 아니 지뢰찾기 딱 한 판만 하고 가야지~\""},
+  {id:"days",  ms:6000,text:"...그리고 3일 뒤. \"한 판만... 한 판만 더...\" (72시간째. 사장님은 아직도 졸고 있다)"},
+  {id:"bill",  ms:6000,text:"PC방 사장: \"(번쩍) 손님, 72시간에 라면 41개, 콜라 23캔. 합계 9만 8천 원입니다.\""},
+  {id:"faint", ms:5000,text:"졸라맨의 지갑에는... 300원. (또?) 졸라맨, 3평 바닥에 납작. 바닥이 좁아서 다리가 문밖으로 나갔다."},
+  {id:"deal",  ms:6200,text:"PC방 사장: \"돈 없으면... 길 건너 아이스크림 가게 사장이죠? 그 가게랑 이 PC방 바꿀래요? 컴퓨터 한 대에 월세는 좀 밀렸어요~\""},
+  {id:"swap",  ms:5600,text:"교환 완료! 열쇠 받고 새 간판도 척! PC방 사장: \"아이스크림 가게는 팔아서 하와이 간다~ 알로하~\""},
+  {id:"rival", ms:6200,text:"그런데 그 아이스크림 가게를 산 건... 펭귄?! 길 건너 '빙하 PC방' 오픈! 펭귄: \"꽥! 컴퓨터 100대에 RTX 9090이다! 너는 한 대지? 푸하하!\""},
+  {id:"pov",   ms:5600,text:"졸라맨: \"컴퓨터 한 대로 시작해서 4층짜리 PC방 빌딩까지 간다!!\" 첫 손님 입장! 이제부터 졸라맨의 눈으로! 내 손 보이지? ㅋㅋ"}
 ];
 const HERO_LOOK={scarf:"#e2483d"}, HERO_SHOP={hat:"visor",hatColor:"#ff6fae",apron:"#4fd6c0"};
 const PENG_LOOK={penguin:true,hat:"crown",glasses:true}, BEAR_LOOK={bear:true,headFill:"#ffffff",scarf:"#e2483d",shirt:"#f4f4f4"};
@@ -3437,18 +3517,18 @@ const Op={i:1,t:0,fired:{},cast:null,list:OPENING,replay:false,
     if(this.cast)this.clear();
     const mk=(look,x,z,sc=1)=>{const o=makeDoodlePerson(look);o.position.set(x,.12,z);o.scale.setScalar(sc);scene.add(o);return o};
     // PC방 안 자리 (책상 앞 의자)
-    const seats=L.secs.filter(s=>s.type==="chest").slice(0,6).map(s=>{const [fx,fz]=front(s.rot),r=CHEST.D/2+.34;return {x:s.cx+fx*r,z:s.cz+fz*r,cx:s.cx,cz:s.cz,fx,fz}});
+    const seats=L.secs.filter(s=>s.type==="chest").slice(0,1).map(s=>{const [fx,fz]=front(s.rot),r=CHEST.D/2+.34;return {x:s.cx+fx*r,z:s.cz+fz*r,cx:s.cx,cz:s.cz,fx,fz}});
     const c={hero:mk(HERO_LOOK,-8,1.8),peng:mk(PENG_LOOK,1.3,RIVAL_Z-.6,1.05),owner:mk(OWNER_LOOK,dx+1,1.4,1.05),kid:mk(lookFor("student"),dx+8,1.6,.92),seats,
-      gamers:seats.slice(1,5).map(()=>mk(lookFor(pick(["student","office",""])),0,0,.95))};
+      gamers:[]};
     c.owner.visible=false;c.kid.visible=false;c.gamers.forEach(g=>g.visible=false);
     // 바닥에 납작 붙은 졸라맨 (스티커)
     const fc=mkCanvas(256,256),fx=fc.getContext("2d");fx.translate(128,206);drawStick(fx,{x:0,y:0,s:1.5,dir:1,pose:"cheer",t:0,face:"dizzy"});
     c.flat=mesh(new T.PlaneGeometry(1.9,1.9),new T.MeshBasicMaterial({map:toTex(fc),transparent:true,alphaTest:.1}),{x:0,y:.01,z:0,rx:-Math.PI/2,parent:scene});c.flat.visible=false;
-    c.pcSign=W3.sign.material.map;c.icSign=toTex(iceSignCanvas());
+    c.pcSign=W3.sign.material.map;c.icSign=toTex(iceSignCanvas());c.oldSign=toTex(oldPcSignCanvas());c.rvSign=W3.rivalSign.material.map;
     this.cast=c;HANDS.hidden=true;state.min=13*60;drawSky(13);
     this.go(1);
   },
-  clear(){const c=this.cast;if(!c)return;if(W3.sign&&c.pcSign)W3.sign.material.map=c.pcSign;[c.hero,c.peng,c.owner,c.kid,...c.gamers,c.flat].forEach(o=>{if(o){scene.remove(o)}});this.cast=null},
+  clear(){const c=this.cast;if(!c)return;if(W3.sign&&c.pcSign)W3.sign.material.map=c.pcSign;if(W3.rivalSign&&c.rvSign)W3.rivalSign.material.map=c.rvSign;[c.hero,c.peng,c.owner,c.kid,...c.gamers,c.flat].forEach(o=>{if(o){scene.remove(o)}});this.cast=null},
   go(n){
     this.i=n;this.t=0;this.fired={};const s=this.list[n-1],last=n===this.list.length;
     $("opNo").textContent=`${n} / ${this.list.length}`;
@@ -3464,20 +3544,22 @@ const Op={i:1,t:0,fired:{},cast:null,list:OPENING,replay:false,
     H.visible=true;H.userData.dp.look=["pov"].includes(id)?{...HERO_SHOP}:{...HERO_LOOK};c.flat.visible=false;H.scale.set(1,1,1);
     const at=(o,x,z,ry=0)=>{o.position.set(x,z>3.2&&z<11.8?0:z>0?.12:0,z);o.rotation.y=ry;o.visible=true};
     HANDS.hidden=id!=="pov";
-    W3.sign.material.map=id==="snow"||id==="sale"?c.icSign:c.pcSign;
-    c.kid.visible=false;c.owner.visible=false;
+    // 길 건너 = 아이스크림 가게 (나중에 펭귄의 빙하 PC방), 우리 쪽 = 낡은 PC방 (교환 뒤 졸라맨 PC방)
+    const n=this.i;W3.rivalSign.material.map=n<=10?c.icSign:c.rvSign;W3.sign.material.map=n<=9?c.oldSign:c.pcSign;
+    c.kid.visible=false;c.owner.visible=false;c.peng.visible=false;
     c.gamers.forEach((g,i)=>{const s=c.seats[i+1];if(this.inside(id)&&s){at(g,s.x,s.z);g.rotation.y=Math.atan2(s.cx-s.x,s.cz-s.z)}else g.visible=false});
+    const C0=L.counter;
     switch(id){
-      case "snow":at(H,dx-1.4,1.5,0);break;
-      case "sale":at(H,dx-1.2,1.6,0);break;
-      case "smell":at(H,-6,1.8,Math.PI/2);break;
-      case "inside":at(H,dx-.9,-2.4,Math.PI);break;
-      case "one":case "days":at(H,S0.x,S0.z);H.rotation.y=Math.atan2(S0.cx-S0.x,S0.cz-S0.z);break;
-      case "bill":at(H,S0.x,S0.z);at(c.owner,S0.x-S0.fz*.9+S0.fx*.4,S0.z+S0.fx*.9+S0.fz*.4);break;
-      case "faint":H.visible=false;c.flat.visible=true;c.flat.position.set(S0.x+S0.fx*.9,.012,S0.z+S0.fz*.9);at(c.owner,S0.x-S0.fz*.9+S0.fx*.4,S0.z+S0.fx*.9+S0.fz*.4);break;
-      case "deal":at(H,dx-.9,1.3,0);at(c.owner,dx+.5,1.3,0);break;
-      case "swap":at(H,dx-.9,1.3,0);at(c.owner,dx+.5,1.3,0);break;
-      case "rival":at(H,dx-1.2,1.6,0);H.userData.dp.look={...HERO_SHOP};at(c.peng,1.0,RIVAL_Z-.5,0);break;
+      case "snow":at(H,-.6,RIVAL_Z-.9,0);break;
+      case "sale":at(H,-.4,RIVAL_Z-.9,0);break;
+      case "smell":at(H,0,RIVAL_Z-1.2,Math.PI);break;
+      case "inside":at(H,.25,-1.1,Math.PI);at(c.owner,C0.cx,L.cashier.z);break;
+      case "one":case "days":at(H,S0.x,S0.z);H.rotation.y=Math.atan2(S0.cx-S0.x,S0.cz-S0.z);at(c.owner,C0.cx,L.cashier.z);break;
+      case "bill":at(H,S0.x,S0.z);at(c.owner,S0.x-.75,S0.z+.35);break;
+      case "faint":H.visible=false;c.flat.visible=true;c.flat.position.set(S0.x-.55,.012,S0.z+.75);c.flat.rotation.z=Math.PI/2;at(c.owner,S0.x-.85,S0.z-.4);break;
+      case "deal":at(H,dx-.5,1.3,0);at(c.owner,dx+.8,1.3,0);break;
+      case "swap":at(H,dx-.5,1.3,0);at(c.owner,dx+.8,1.3,0);break;
+      case "rival":at(H,dx-.6,1.6,0);H.userData.dp.look={...HERO_SHOP};at(c.peng,1.0,RIVAL_Z-.5,0);break;
       case "pov":H.visible=false;at(c.kid,dx+.2,4.5,Math.PI);
         PLAYER.reset();HANDS.reset();HANDS.go("R",OV.W*.66,OV.H*.62,"wave",.1);break;
     }
@@ -3493,23 +3575,25 @@ const Op={i:1,t:0,fired:{},cast:null,list:OPENING,replay:false,
     const sitP={sitY:-36*DP_S};
     c.gamers.forEach((g,i)=>{if(g.visible)setPose(g,"sit",k*3+i,i%2&&Math.sin(k*2+i)>.3?"angry":"happy",sitP,"sit")});
     const behind=(d,h)=>cam(S0.x+S0.fx*d,h,S0.z+S0.fz*d,S0.cx,.95,S0.cz);
+    const ow=c.owner,C0=L.counter;
     switch(id){
-      case "snow":{setPose(H,"stand",k,"sad",{sweat:false});H.scale.set(1+Math.min(.25,k*.05),1,1);cam(dx-1.4,1.5,5.2-k*.25,dx-1.4,1.1,1.2);break;}
-      case "sale":{setPose(H,k%1<.5?"cheer":"wave",k*8,k<2.5?"happy":"sad");cam(dx-1.6,1.5,4.6,dx-1.2,1.3,1.2);this.once("s",400,()=>Snd.fanfare());this.once("f",2800,()=>Snd.fail());break;}
-      case "smell":{const u=clamp(k/4.6,0,1);H.position.set(lerp(-6,dx-.2,u),.12+Math.sin(k*3)*.12+.35,1.8-u*.4);setPose(H,"walk",k*3,"love");H.rotation.y=Math.PI/2;
-        cam(-6.5+u*4,1.6,6,lerp(-6,dx,u),1.3,1);this.once("s",200,()=>Snd.sparkle());break;}
-      case "inside":{setPose(H,"look",k,"wow");cam(dx+.9,1.7,.4,(S0.cx+dx)/2,1.0,(S0.cz-2.4)/2);this.once("k",300,()=>{for(let i=0;i<8;i++)Snd.tone(1600+Math.random()*900,.03,"square",.02,i*.07)});this.once("y",2400,()=>Snd.angry());break;}
-      case "one":{setPose(H,"sit",k*2,"happy",sitP,"sit");behind(1.7,1.55);this.once("m",400,()=>Snd.click());break;}
-      case "days":{setPose(H,"sit",k*12,k<1.5?"happy":"dizzy",sitP,"sit");behind(1.5+Math.sin(k)*.1,1.5);
+      case "snow":{setPose(H,"stand",k,"sad");H.scale.set(1+Math.min(.25,k*.05),1,1);cam(-.6,2.1,RIVAL_Z-8.6+k*.3,-.6,3.3,RIVAL_Z);break;}
+      case "sale":{setPose(H,k%1<.5?"cheer":"wave",k*8,k<2.5?"happy":"sad");cam(.6,1.9,RIVAL_Z-7.4,-.3,2.9,RIVAL_Z);this.once("s",400,()=>Snd.fanfare());this.once("f",2800,()=>Snd.fail());break;}
+      case "smell":{const u=clamp(k/4.6,0,1);H.position.set(lerp(0,dx-.2,u),.47+Math.sin(k*3)*.12,lerp(RIVAL_Z-1.2,1.6,u));setPose(H,"walk",k*3,"love");H.rotation.y=Math.PI;
+        cam(dx+4.5,2.2,lerp(10,6,u),lerp(0,dx,u),1.2,lerp(RIVAL_Z-1.2,1.6,u));this.once("s",200,()=>Snd.sparkle());break;}
+      case "inside":{setPose(H,"look",k,"wow");setPose(ow,"sit",k,"dizzy",{sitY:-36*DP_S},"sit");cam(dx+.55,1.8,-.12,-.3,.9,-2.5);this.once("z",500,()=>Snd.tone(180,.6,"sine",.05));break;}
+      case "one":{setPose(H,"sit",k*2,"happy",sitP,"sit");setPose(ow,"sit",k,"dizzy",{sitY:-36*DP_S},"sit");cam(S0.x-1.25,1.75,S0.z+.55,S0.cx,1.0,S0.cz);this.once("m",400,()=>Snd.click());break;}
+      case "days":{setPose(H,"sit",k*12,k<1.5?"happy":"dizzy",sitP,"sit");setPose(ow,"sit",k,"dizzy",{sitY:-36*DP_S},"sit");cam(S0.x-1.2+Math.sin(k)*.05,1.7,S0.z+.5,S0.cx,1.0,S0.cz);
         for(let i=0;i<3;i++)this.once("d"+i,800+i*1500,()=>Snd.tone(330-i*60,.3,"triangle",.06));break;}
-      case "bill":{setPose(H,"sit",k,"shock",sitP,"sit");setPose(c.owner,k<1.2?"stand":"give",k*3,"happy",{item:"wallet"});
-        cam(S0.x+S0.fx*2.7-S0.fz*.5,2.0,S0.z+S0.fz*2.7+S0.fx*.5,S0.x-S0.fz*.4,.9,S0.z+S0.fx*.4);this.once("r",1000,()=>{for(let i=0;i<12;i++)Snd.tone(900+i*40,.04,"square",.02,i*.08)});break;}
-      case "faint":{setPose(c.owner,"stand",k,"wow");cam(S0.x+S0.fx*1.2,3.1,S0.z+S0.fz*1.2+.01,S0.x+S0.fx*.9,0,S0.z+S0.fz*.9);this.once("sp",150,()=>{Snd.splat();CAMSHAKE=250});break;}
-      case "deal":{setPose(H,"stand",k,k<3?"sad":"wow");setPose(c.owner,"point",k*2,"happy");cam(dx-.2,1.5,4.6,dx-.2,1.2,1.2);break;}
-      case "swap":{setPose(H,k<2.5?"stand":"cheer",k*8,"happy");setPose(c.owner,k<2.5?"give":"walk",k*5,"happy",{item:"suitcase"});
-        if(k>=2.5){c.owner.position.x=dx+.5+(k-2.5)*1.8;c.owner.rotation.y=Math.PI/2}
-        cam(dx-.2,1.5,4.8,dx,1.1,1.2);this.once("key",1300,()=>Snd.sparkle());this.once("f",2600,()=>Snd.fanfare());break;}
-      case "rival":{setPose(c.peng,"cheer",k*6,"happy");setPose(H,"stand",k,k<2?"shock":"angry");cam(dx-2.3,1.6,.2,0,2.2,RIVAL_Z);this.once("q",500,()=>Snd.quack());this.once("l",2600,()=>Snd.laugh());break;}
+      case "bill":{setPose(H,"sit",k,"shock",sitP,"sit");setPose(ow,k<1.2?"stand":"give",k*3,"happy",{item:"wallet"});
+        cam(-1.7,2.3,-.35,S0.x-.4,1.0,S0.z);this.once("r",1000,()=>{for(let i=0;i<12;i++)Snd.tone(900+i*40,.04,"square",.02,i*.08)});break;}
+      case "faint":{setPose(ow,"stand",k,"wow");cam(S0.x-.55,2.75,S0.z+.75+.01,S0.x-.55,0,S0.z+.75);this.once("sp",150,()=>{Snd.splat();CAMSHAKE=250});break;}
+      case "deal":{setPose(H,"stand",k,k<3?"sad":"wow");setPose(ow,"point",k*2,"happy");cam(dx+.1,1.5,4.4,dx+.1,1.3,1.2);break;}
+      case "swap":{setPose(H,k<2.5?"stand":"cheer",k*8,"happy");setPose(ow,k<2.5?"give":"walk",k*5,"happy",{item:"suitcase"});
+        if(k>=2.5){ow.position.x=dx+.8+(k-2.5)*1.8;ow.rotation.y=Math.PI/2}
+        this.once("sg",1800,()=>{W3.sign.material.map=c.pcSign;Snd.sparkle()});
+        cam(dx+.1,1.8,4.8,dx,1.9,1.0);this.once("key",1000,()=>Snd.sparkle());this.once("f",2600,()=>Snd.fanfare());break;}
+      case "rival":{setPose(c.peng,"cheer",k*6,"happy");setPose(H,"stand",k,k<2?"shock":"angry");cam(dx-.6,1.6,.4,0,2.2,RIVAL_Z);this.once("q",500,()=>Snd.quack());this.once("l",2600,()=>Snd.laugh());break;}
       case "pov":{const kd=c.kid;kd.position.z=Math.max(-.4,4.5-k*1.4);kd.position.y=kd.position.z<0?0:kd.position.z>3.2?0:.12;setPose(kd,"walk",k*6,"happy");if(k>2.5)HANDS.rest("R","open");
         if(kd.position.z<1.2&&!this.fired.door){this.fired.door=1;Snd.chime()}
         PLAYER.apply();break;}
@@ -3519,16 +3603,18 @@ const Op={i:1,t:0,fired:{},cast:null,list:OPENING,replay:false,
   overlay(ctx,now){
     const s=this.list[this.i-1],t=this.t,W=OV.W,H=OV.H,k=t/1000;
     if(!this.inside(s.id)&&s.id!=="pov")drawSnow(ctx,now,s.id==="snow"?1.6:1);
-    if(s.id==="snow"){outlinedText(ctx,"-15°C",W-90,90,34,"#9fd8ff",INK,6);outlinedText(ctx,"손님 0명",W*.5,H*.2,40,"#fff",INK,8);
+    if(s.id==="snow"){outlinedText(ctx,"-15°C",W-90,90,34,"#9fd8ff",INK,6);outlinedText(ctx,"손님 0명",W*.5,H*.42,40,"#fff",INK,8);
       ctx.save();ctx.globalAlpha=.8;for(let i=0;i<3;i++)text(ctx,"덜덜",W*.42+Math.sin(now*.05+i)*6+i*40,H*.44+i*18,18,"#fff");ctx.restore()}
     if(s.id==="sale"){const sc=1+Math.sin(now*.015)*.06;ctx.save();ctx.translate(W*.66,H*.36);ctx.scale(sc,sc);ctx.rotate(-.06);ctx.fillStyle="#fff8d0";rr(ctx,-110,-46,220,92,12);ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=5;ctx.stroke();
       outlinedText(ctx,k<1.6?"1+1!!":"1+10!!!",0,-6,k<1.6?44:50,"#e2483d",INK,6);text(ctx,"아이스크림 대방출",0,30,18,INK);ctx.restore();
       if(k>3){outlinedText(ctx,"구구...?",W*.3,H*.3,30,"#fff",INK,6);outlinedText(ctx,"(쌩~)",W*.3,H*.38,22,"#9fd8ff",INK,5)}}
     if(s.id==="smell"){ctx.save();ctx.globalAlpha=.85;for(let i=0;i<4;i++){const y=H*(.3+i*.09),x0=W*.15;wobbleLine(ctx,[[x0,y],[x0+W*.2,y-20+Math.sin(now*.004+i)*14],[x0+W*.45,y+Math.sin(now*.003+i)*20],[x0+W*.75,y-10]],5,"#ffe066",i+3)}ctx.restore();
       outlinedText(ctx,"~ 라면 냄새 ~",W*.5,H*.22,40,"#ffcc2e",INK,8);outlinedText(ctx,"킁킁♥",W*.36,H*.5,28,"#ff6fae",INK,6)}
-    if(s.id==="inside"){[["야!! 정글 뭐해!!",.24,.3],["헤드샷!!",.72,.26],["딸깍딸깍딸깍",.5,.62]].forEach(([tx2,x,y],i)=>{if(k>.4+i*.6)outlinedText(ctx,tx2,W*x,H*y+Math.sin(now*.01+i)*4,i===2?22:32,i===2?"#fff":"#ffcc2e",INK,6)});
-      outlinedText(ctx,"따뜻해...♥",W*.5,H*.16,30,"#ff9cc8",INK,6)}
-    if(s.id==="one"){outlinedText(ctx,"딱 한 판만!",W*.5,H*.2,48,"#fff",INK,8);if(k>2.2)outlinedText(ctx,"(진짜로)",W*.5,H*.3,24,"#ffcc2e",INK,5)}
+    if(s.id==="inside"){outlinedText(ctx,"따뜻해...♥",W*.5,H*.14,30,"#ff9cc8",INK,6);
+      if(k>.8)outlinedText(ctx,"3평",W*.24,H*.3,54,"#fff",INK,9);if(k>1.6)outlinedText(ctx,"컴퓨터 1대",W*.72,H*.3,40,"#ffcc2e",INK,8);
+      if(k>2.6){const z=(now*.002)%1;ctx.globalAlpha=1-z;outlinedText(ctx,"드르렁~ zZ",W*.3,H*.5-z*30,24,"#9fd8ff",INK,5);ctx.globalAlpha=1}}
+    if((s.id==="one"||s.id==="days")){const z=(now*.002)%1;ctx.globalAlpha=(1-z)*.9;outlinedText(ctx,"zZ",W*.16,H*.42-z*30,22,"#9fd8ff",INK,5);ctx.globalAlpha=1}
+    if(s.id==="one"){outlinedText(ctx,"지뢰찾기 딱 한 판만!",W*.5,H*.2,44,"#fff",INK,8);if(k>2.2)outlinedText(ctx,"(진짜로)",W*.5,H*.3,24,"#ffcc2e",INK,5)}
     if(s.id==="days"){   // 빙글빙글 시계 + 해·달
       const cx=W*.82,cy=H*.26,R=Math.min(W,H)*.1;wobbleCircle(ctx,cx,cy,R,PAPER,5,2);
       const a=now*.012,b=now*.001;ctx.strokeStyle=INK;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a)*R*.8,cy+Math.sin(a)*R*.8);ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(b)*R*.5,cy+Math.sin(b)*R*.5);ctx.stroke();
@@ -3538,14 +3624,16 @@ const Op={i:1,t:0,fired:{},cast:null,list:OPENING,replay:false,
     if(s.id==="bill"&&k>.9){const u=clamp((k-.9)/1.8,0,1),x=W*.62,y0=H*.12,h=(H*.82)*u;ctx.fillStyle="#fffdf2";rr(ctx,x-80,y0,160,h+20,6);ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=4;ctx.stroke();
       ["PC 이용 72시간","라면 x41","콜라 x23","핫바 x9","라면 x41 (또)"].forEach((l,i)=>{const yy=y0+30+i*30;if(yy<y0+h)text(ctx,l,x,yy,16,INK)});
       if(u>=1){outlinedText(ctx,"합계 98,000원",x,y0+h-10,24,"#e2483d",INK,5);outlinedText(ctx,"!!!!",W*.3,H*.3,60,"#fff",INK,10)}}
-    if(s.id==="faint"){outlinedText(ctx,"300원",W*.5,H*.22,46,"#ffcc2e",INK,8);outlinedText(ctx,"납작",W*.5+Math.sin(now*.01)*4,H*.72,54,"#fff",INK,10)}
+    if(s.id==="faint"){outlinedText(ctx,"300원",W*.5,H*.22,46,"#ffcc2e",INK,8);outlinedText(ctx,"납작",W*.5+Math.sin(now*.01)*4,H*.72,54,"#fff",INK,10);outlinedText(ctx,"(방이 좁다)",W*.5,H*.82,24,"#ffcc2e",INK,5)}
+    if(s.id==="deal"&&k>1.4){outlinedText(ctx,"월세 밀림",W*.7,H*.4,26,"#e2483d",INK,6)}
     if(s.id==="deal"&&k>2.5){outlinedText(ctx,"🏝 하와이",W*.72,H*.24,34,"#4fd6c0",INK,6);outlinedText(ctx,"?!",W*.32,H*.3,60,"#fff",INK,10)}
     if(s.id==="swap"&&k>1.2&&k<4.6){const u=clamp((k-1.2)/1.2,0,1);
       [[0,"#9fd8ff","🍦"],[1,"#ffcc2e","🖥"]].forEach(([i,col,ic])=>{const x=lerp(i?W*.62:W*.38,i?W*.38:W*.62,u),y=H*.4-Math.sin(u*Math.PI)*60*(i?1:-1);
         ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(now*.01+i)*.3);wobbleCircle(ctx,0,0,16,col,4,3+i);wobbleLine(ctx,[[14,0],[50,0],[50,12],[42,12]],5,col,4+i);ctx.restore();text(ctx,ic,x,y-34,24,INK)});
       outlinedText(ctx,"교환!",W*.5,H*.22,46,"#fff",INK,8)}
+    if(s.id==="swap"&&k>1.8&&k<3.2)outlinedText(ctx,"새 간판 척!",W*.5,H*.12,36,"#ff9cc8",INK,7);
     if(s.id==="swap"&&k>3)outlinedText(ctx,"알로하~ 🌺",W*.74,H*.3,32,"#ff9cc8",INK,6);
-    if(s.id==="rival"){const sp=Math.sin(now*.02);sparkle(ctx,W*.55+sp*8,H*.28,14,"#ffcc2e");outlinedText(ctx,"RTX 9090!!",W*.5,H*.1,46,"#9fd0ff",INK,8);if(k>2.6)outlinedText(ctx,"꽥꽥꽥!",W*.66,H*.32,30,"#fff",INK,6)}
+    if(s.id==="rival"){const sp=Math.sin(now*.02);sparkle(ctx,W*.55+sp*8,H*.28,14,"#ffcc2e");outlinedText(ctx,"컴퓨터 100대!! RTX 9090!!",W*.5,H*.1,40,"#9fd0ff",INK,8);if(k>2.6)outlinedText(ctx,"꽥꽥꽥!",W*.66,H*.32,30,"#fff",INK,6)}
     if(CAMSHAKE>0){CAMSHAKE-=16;camera.position.x+=(Math.random()-.5)*.06;camera.position.y+=(Math.random()-.5)*.06}
   }
 };
@@ -3918,9 +4006,10 @@ function enterGame(first){
   if(first){
     state.min=600;drawSky(10);
     Talk.tell([
-      {text:"좋아! 졸라맨 PC방 개업! 오늘은 DAY 1이야",mood:"wink"},
+      {text:"좋아! 졸라맨 PC방 개업! ...3평에 컴퓨터 딱 한 대지만. 오늘은 DAY 1이야",mood:"wink"},
+      {text:"돈 모아서 사장님 메뉴(B)에서 중고 컴퓨터 한 대 더 사고, 리모델링(R)으로 넓혀서 4층 PC방 빌딩까지 간다!",mood:"happy"},
       {text:"손님이 다 놀고 나면 계산대에 이용권이랑 간식을 올려. 하나씩 눌러서 바코드를 찍어 줘! 삐빅~",mood:"happy"},
-      {text:"PC 시간 요금이랑 간식 값은 내 맘대로! 책상 위 요금표를 누르면 50원씩 바꿀 수 있어. 너무 비싸면 손님이 건너편 PC방으로 가!",mood:"happy"},
+      {text:"PC 시간 요금이랑 간식 값은 내 맘대로! 모니터 위 요금표를 누르면 50원씩 바꿀 수 있어. 라면 · 음료는 계산대 옆 바구니에 있어. 너무 비싸면 손님이 건너편 PC방으로 가!",mood:"happy"},
       {text:"WASD로 걷고, 화면을 끌어서 둘러봐. 그럼 장사 시작!",mood:"wink"}
     ],()=>{banner("DAY 1","개업 첫날!");startDay()});
   }else{banner(`DAY ${state.day}`,"이어서 장사!");startDay()}
