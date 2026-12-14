@@ -79,6 +79,12 @@ button:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
 .chip.stars{color:var(--brand);letter-spacing:1px}
 .chip.vs{gap:5px}.chip.vs b{font-family:var(--fm);font-size:18px}.chip.vs .me{color:var(--mint)}.chip.vs .rv{color:#9fd0ff}
 .chip.vs.win{border-color:var(--mint)}.chip.vs.lose{border-color:#ff8a7a}
+/* 손님 수: 작은 모니터 모양 (검은 화면 · 네온 테두리 · 받침대) */
+.chip.vs.monitor{position:relative;background:#07080d;border:3px solid #2b2f3d;border-radius:8px;box-shadow:0 0 0 2px #0d0f16,0 0 12px rgba(255,42,90,.55),inset 0 0 10px rgba(79,214,192,.25);margin-bottom:8px}
+.chip.vs.monitor::after{content:"";position:absolute;left:50%;bottom:-11px;width:26px;height:9px;transform:translateX(-50%);background:linear-gradient(#cfd6e0,#8a93a3);clip-path:polygon(30% 0,70% 0,100% 100%,0 100%);border-radius:2px}
+.chip.vs.monitor b{text-shadow:0 0 6px currentColor}.chip.vs.monitor .me{color:#ff4f7a}.chip.vs.monitor .rv{color:#5ff0ff}
+.chip.vs.monitor.win{border-color:#ff4f7a}.chip.vs.monitor.lose{border-color:#5ff0ff}
+.pcic{display:block;flex:none}
 .gap{flex:1}
 .icon{position:relative;border:2px solid var(--line);background:var(--glass);color:#fff;border-radius:12px;font-size:17px;padding:6px 12px;white-space:nowrap}
 .icon.hot{background:var(--brand);color:var(--ink);border-color:var(--ink);animation:pulse 1.1s ease-in-out infinite;font-weight:700}
@@ -337,7 +343,7 @@ button:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
       <div id="hWeather" class="chip" title="오늘 날씨 (더울수록 손님이 많다)">☀ 33°C</div>
       <div class="chip money" title="내 돈"><span>💰</span><b id="hMoney">₩0</b></div>
       <div id="hStars" class="chip stars" title="가게 평점"><span class="st">★★★☆☆</span></div>
-      <div id="hVs" class="chip vs" title="오늘 손님: 우리 가게 vs 건너편 빙하왕국"><span>🍦</span><b class="me" id="hVsMe">0</b><span>:</span><b class="rv" id="hVsRv">0</b><span id="hVsIc">🐧</span></div>
+      <div id="hVs" class="chip vs monitor" title="오늘 손님: 우리 PC방 vs 건너편 PC방"><svg class="pcic" viewBox="0 0 24 22" width="20" height="18" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="13" rx="2" fill="#0d0f16" stroke="#4fd6c0" stroke-width="2"/><rect x="4" y="4" width="16" height="8" fill="#ff2a5a" opacity=".85"/><rect x="10" y="15" width="4" height="3" fill="#cfd6e0"/><rect x="6" y="18" width="12" height="2.5" rx="1" fill="#cfd6e0"/></svg><b class="me" id="hVsMe">0</b><span>:</span><b class="rv" id="hVsRv">0</b><span id="hVsIc">🐧</span></div>
       <span class="gap"></span>
       <button id="hPrice" class="icon" type="button" aria-label="가격표 (P)">🏷<span class="lbl"> 가격표</span></button>
       <button id="hStock" class="icon" type="button" aria-label="발주 (O)">📦<span class="lbl"> 발주</span><i id="stockBadge" class="badge" hidden>!</i></button>
@@ -1378,6 +1384,49 @@ function oldPcSignCanvas(){
   tx(x,"24시 · 컴퓨터 1대 · 라면 있음",W/2,H*.85,28,"#ffcc2e",{stroke:"#2a2a33",lw:5});
   return c;
 }
+
+/* ---------- 진짜 PC방 (검은 바탕 · 네온) ---------- */
+const floorTexPC=()=>tex("floorPC",256,256,(x,w,h)=>{x.fillStyle="#c4c7ce";x.fillRect(0,0,w,h);x.strokeStyle="#aeb2ba";x.lineWidth=3;
+  for(let i=0;i<=2;i++){x.beginPath();x.moveTo(i*128,0);x.lineTo(i*128,h);x.stroke();x.beginPath();x.moveTo(0,i*128);x.lineTo(w,i*128);x.stroke()}
+  for(let i=0;i<60;i++){x.fillStyle=`rgba(255,255,255,${.05+seeded(i)*.08})`;x.fillRect(seeded(i+3)*w,seeded(i+5)*h,30,3)}},{repeat:[1,1]});
+const ceilTexPC=()=>tex("ceilPC",128,128,(x,w,h)=>{x.fillStyle="#0b0c11";x.fillRect(0,0,w,h);x.strokeStyle="#1a1c24";x.lineWidth=2;x.strokeRect(0,0,w,h)},{repeat:[1,1]});
+const wallTexPC=()=>tex("wallPC",256,256,(x,w,h)=>{x.fillStyle="#13141a";x.fillRect(0,0,w,h);x.strokeStyle="#1e2029";x.lineWidth=4;
+  for(let i=0;i<=4;i++){x.beginPath();x.moveTo(i*64,0);x.lineTo(i*64,h*.8);x.stroke()}
+  x.fillStyle="#e8e9ee";x.fillRect(0,h*.82,w,h*.18);x.fillStyle="#ff2a4a";x.fillRect(0,h*.8,w,6)},{repeat:[1,1]});
+// 뒷벽 빨간 띠 (졸라 GAMING)
+function gamingBandCanvas(){const c=mkCanvas(512,128),x=c.getContext("2d");const g=x.createLinearGradient(0,0,0,128);g.addColorStop(0,"#d4102e");g.addColorStop(1,"#8a0718");x.fillStyle=g;x.fillRect(0,0,512,128);
+  x.fillStyle="#fff";x.beginPath();x.moveTo(60,30);x.lineTo(120,30);x.lineTo(78,78);x.lineTo(118,78);x.lineTo(104,98);x.lineTo(44,98);x.lineTo(86,50);x.lineTo(48,50);x.closePath();x.fill();
+  tx(x,"JOLA GAMING",300,66,58,"#ffffff",{maxW:330});return c}
+// 벽 포스터: 낙서 프로게이머
+function proPosterCanvas(i){const c=mkCanvas(256,360),x=c.getContext("2d");x.fillStyle=["#c8102e","#16141d","#1f5fd1"][i%3];x.fillRect(0,0,256,360);
+  x.fillStyle="rgba(255,255,255,.08)";for(let k=0;k<8;k++)x.fillRect(0,k*48,256,20);
+  x.save();x.translate(128,300);drawStick(x,{x:0,y:0,s:2.1,dir:1,pose:"cheer",t:i,face:"happy",hat:i%2?"cap":undefined,hatColor:"#ff2a4a",shirt:"#ffffff"});x.restore();
+  tx(x,["FAKER... 아니 JOLA","MVP 졸라맨","손가락 신"][i%3],128,40,30,"#fff",{maxW:230});return c}
+
+/* ---------- 낡은 3평 PC방 ---------- */
+const floorTexOld=()=>tex("floorOld",256,256,(x,w,h)=>{x.fillStyle="#9a9a78";x.fillRect(0,0,w,h);
+  for(let j=0;j<4;j++)for(let i=0;i<4;i++){x.fillStyle=(i+j)%2?"#8e8e6c":"#a3a382";x.fillRect(i*64,j*64,64,64)}
+  x.strokeStyle="rgba(40,30,10,.55)";x.lineWidth=2;for(let k=0;k<6;k++){let px=seeded(k)*w,py=seeded(k+9)*h;x.beginPath();x.moveTo(px,py);for(let s=0;s<5;s++){px+=(seeded(k*7+s)-.5)*60;py+=(seeded(k*5+s)-.3)*40;x.lineTo(px,py)}x.stroke()}
+  for(let k=0;k<9;k++){x.fillStyle=`rgba(70,50,20,${.12+seeded(k+40)*.2})`;x.beginPath();x.ellipse(seeded(k+20)*w,seeded(k+30)*h,10+seeded(k)*26,6+seeded(k+1)*14,0,0,TAU);x.fill()}},{repeat:[1,1]});
+const ceilTexOld=()=>tex("ceilOld",128,128,(x,w,h)=>{x.fillStyle="#d9cfae";x.fillRect(0,0,w,h);x.strokeStyle="#b8ad8a";x.lineWidth=3;x.strokeRect(0,0,w,h);
+  x.fillStyle="rgba(120,80,30,.35)";x.beginPath();x.ellipse(80,50,34,22,.4,0,TAU);x.fill();x.fillStyle="rgba(120,80,30,.25)";x.beginPath();x.ellipse(84,52,48,32,.4,0,TAU);x.fill()},{repeat:[1,1]});
+const wallTexOld=()=>tex("wallOld",256,256,(x,w,h)=>{x.fillStyle="#d8c99a";x.fillRect(0,0,w,h);
+  x.fillStyle="rgba(160,120,70,.25)";for(let j=0;j<6;j++)for(let i=0;i<5;i++){x.beginPath();x.arc(i*56+(j%2)*28+12,j*46+16,7,0,TAU);x.fill()}   // 바랜 꽃무늬
+  for(let k=0;k<5;k++){const px=seeded(k+3)*w;const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,"rgba(110,70,20,.45)");g.addColorStop(1,"rgba(110,70,20,0)");x.fillStyle=g;x.fillRect(px,0,10+seeded(k)*24,h*(.4+seeded(k+8)*.5))}   // 물 샌 자국
+  x.fillStyle="#efe6c8";x.beginPath();x.moveTo(200,0);x.lineTo(256,0);x.lineTo(256,70);x.lineTo(236,40);x.closePath();x.fill();x.strokeStyle="rgba(80,60,30,.6)";x.lineWidth=2;x.stroke();   // 벗겨진 벽지
+  x.fillStyle="#7a6a4a";x.fillRect(0,h*.86,w,h*.14);x.fillStyle="rgba(0,0,0,.2)";for(let k=0;k<30;k++)x.fillRect(seeded(k)*w,h*.86+seeded(k+2)*30,6,2)},{repeat:[1,1]});
+function cobwebCanvas(){const c=mkCanvas(128,128),x=c.getContext("2d");x.strokeStyle="rgba(255,255,255,.85)";x.lineWidth=1.5;
+  for(let i=0;i<7;i++){const a=i/6*Math.PI/2;x.beginPath();x.moveTo(0,0);x.lineTo(Math.cos(a)*128,Math.sin(a)*128);x.stroke()}
+  for(let r=18;r<128;r+=18){x.beginPath();for(let i=0;i<=6;i++){const a=i/6*Math.PI/2,px=Math.cos(a)*r,py=Math.sin(a)*r;i?x.quadraticCurveTo(Math.cos(a-.13)*(r-5),Math.sin(a-.13)*(r-5),px,py):x.moveTo(px,py)}x.stroke()}return c}
+function oldSignCanvas(txt,sub){const c=mkCanvas(256,128),x=c.getContext("2d");x.fillStyle="#f6efd8";x.fillRect(0,0,256,128);x.strokeStyle="#a03020";x.lineWidth=6;x.strokeRect(5,5,246,118);
+  tx(x,txt,128,sub?50:66,sub?40:48,"#c0281e",{maxW:230});if(sub)tx(x,sub,128,98,22,"#3a3020",{maxW:230});return c}
+
+/* 3평 PC방 낡은 계산대 앞판: 나무 + 테이프로 붙인 종이 */
+function oldCounterCanvas(){const c=mkCanvas(512,192),x=c.getContext("2d");x.fillStyle="#7a5a38";x.fillRect(0,0,512,192);
+  x.strokeStyle="rgba(40,25,10,.4)";x.lineWidth=2;for(let i=0;i<12;i++){x.beginPath();x.moveTo(0,i*17+seeded(i)*6);x.bezierCurveTo(170,i*17-6,340,i*17+8,512,i*17);x.stroke()}
+  x.save();x.translate(256,92);x.rotate(-.05);x.fillStyle="#f6efd8";x.fillRect(-90,-40,180,80);x.fillStyle="rgba(230,230,200,.8)";x.fillRect(-100,-46,40,14);x.fillRect(60,-46,40,14);
+  tx(x,"계산",0,-8,40,"#c0281e");tx(x,"카드 안 됨 (아마도)",0,26,18,"#3a3020");x.restore();
+  x.fillStyle="rgba(0,0,0,.25)";x.fillRect(30,150,60,8);x.fillRect(400,40,40,6);return c}
 /* ================= 가게 배치 (층마다) =================
    단위 m. 가게 앞 유리벽이 z=0, 안쪽이 -z, 바깥 길이 +z. 가운데가 x=0.
    냉동고는 서로·벽·계산대·키오스크·엘리베이터와 절대 겹치지 않게 칸을 나눠 놓고, validateLayout 으로 검사한다.
@@ -1621,6 +1670,7 @@ function initThree(){
   MAT.glow=new T.MeshBasicMaterial({color:0xeaf8ff});
   MAT.screen=new T.MeshBasicMaterial({map:toTex(gameScreenCanvas()),toneMapped:false});
   MAT.screenOld=new T.MeshBasicMaterial({map:toTex(oldScreenCanvas()),toneMapped:false});
+  MAT.neon=new T.MeshBasicMaterial({color:0xff2a4a,toneMapped:false});MAT.neonCyan=new T.MeshBasicMaterial({color:0x5ff0ff,toneMapped:false});
   buildSky();buildLights();buildStreet();buildRival();
 }
 function buildSky(){
@@ -1674,18 +1724,21 @@ function buildRival(){
   b.box(0,3.6,Z-.06,Wd,.4,.14,0,R.c);
   b.box(0,.1,Z-.06,Wd,.2,.14,0,R.dk);
   // 가게 안 (문으로 들어갈 수 있다: 냉동고 다섯 대 · 계산대 · 펭귄 사장)
-  b.box(0,0.02,Z+3.2,Wd-.4,.04,6.4,0,R.flr);
+  b.box(0,0.02,Z+3.2,Wd-.4,.04,6.4,0,"#c4c7ce");
   const tops=["#ffd1e0","#fff1a8","#c8f0d8","#ffd9b0","#d8d0ff"];
-  for(let i=-2;i<=2;i++){const x=i*2.1;b.box(x,.72,Z+2.6,1.7,.05,.8,0,"#3a3f4c");b.box(x,.36,Z+2.6,1.6,.7,.7,0,"#2a2e38");   // 건너편 PC 책상
-    [-.42,.42].forEach(o=>{b.box(x+o,1.0,Z+2.85,.6,.36,.04,0,"#16141d");b.box(x+o,1.0,Z+2.83,.54,.3,.01,0,["#5ab0ff","#7ee04a","#ff9cc8","#ffcc2e"][(i+3+(o>0?1:0))%4]);b.box(x+o,.75,Z+2.4,.4,.02,.14,0,"#22252e")})}
+  for(let i=-2;i<=2;i++){const x=i*2.1;                                                          // 건너편 PC 책상 (하얀 칸막이 · 사장 색 의자)
+    b.box(x,.72,Z+2.6,1.7,.05,.8,0,"#f3f4f7");b.box(x,.36,Z+2.6,1.6,.7,.7,0,"#e4e6ea");b.box(x,.95,Z+2.98,1.7,.9,.04,0,"#f7f8fa");b.box(x,1.36,Z+2.955,1.6,.035,.01,0,R.c);
+    [-.86,.86].forEach(o=>b.box(x+o,.62,Z+2.6,.04,1.24,.8,0,"#f7f8fa"));b.box(x,1.0,Z+2.65,.04,.5,.5,0,"#f7f8fa");
+    [-.42,.42].forEach(o=>{b.box(x+o,1.0,Z+2.85,.6,.36,.04,0,"#0d0e12");b.box(x+o,1.0,Z+2.83,.54,.3,.01,0,["#5ab0ff","#7ee04a","#ff5a7a","#ffcc2e"][(i+3+(o>0?1:0))%4]);b.box(x+o,.75,Z+2.4,.4,.02,.14,0,"#16171d");
+      b.box(x+o,.45,Z+1.95,.46,.07,.44,0,R.c);b.box(x+o,.8,Z+1.74,.46,.7,.07,0,R.c);b.box(x+o,.22,Z+1.95,.06,.44,.06,0,"#16171d")})}
   const PC=["#e2483d","#4fd6c0","#ffcc2e","#8a5fd1","#ff8fb1","#5ab0ff","#43a36b","#ff9a3c"];
   for(let u=0;u<5;u++){const ux=-4.4+u*2.2;                                                   // 뒤쪽 유리문 냉장고 다섯 칸
     b.box(ux,1.15,Z+5.95,2.1,2.3,.62,0,"#ffffff");b.box(ux,1.2,Z+5.63,1.84,1.96,.03,0,"#cdeeff");
     for(let sh=0;sh<4;sh++){b.box(ux,.5+sh*.45,Z+5.61,1.8,.03,.03,0,"#e8f4ff");
       for(let k=0;k<7;k++)b.box(ux-.78+k*.26,.62+sh*.45,Z+5.6,.2,.2,.03,0,PC[(k*3+sh+u*2)%8])}
     b.box(ux,2.36,Z+5.64,1.9,.12,.04,0,R.c)}
-  b.box(-Wd/2+.25,1.7,Z+3.2,.1,3.4,6.4,0,R.inn,null,null,false,"r");b.box(Wd/2-.25,1.7,Z+3.2,.1,3.4,6.4,0,R.inn,null,null,false,"l");   // 안쪽 벽
-  b.box(0,1.7,Z+6.35,Wd-.4,3.4,.1,0,R.inn,null,null,false,"k");b.box(0,3.42,Z+3.2,Wd-.4,.06,6.4,0,"#ffffff",null,null,false,"b");          // 뒷벽 · 천장
+  b.box(-Wd/2+.25,1.7,Z+3.2,.1,3.4,6.4,0,"#14151b",null,null,false,"r");b.box(Wd/2-.25,1.7,Z+3.2,.1,3.4,6.4,0,"#14151b",null,null,false,"l");   // 안쪽 벽
+  b.box(0,1.7,Z+6.35,Wd-.4,3.4,.1,0,"#14151b",null,null,false,"k");b.box(0,3.42,Z+3.2,Wd-.4,.06,6.4,0,"#0b0c11",null,null,false,"b");          // 뒷벽 · 천장
   b.box(0,3.38,Z+.04,Wd-.4,.12,.1,0,R.c,null,null,false,"f");
   b.box(2.4,.5,Z+4.6,1.6,1,.6,0,R.c);b.box(2.4,1.02,Z+4.6,1.7,.06,.7,0,"#ffffff");b.box(3.0,1.2,Z+4.5,.36,.3,.26,0,"#333a4a");    // 계산대
   b.box(4.45,.45,Z+4.6,2.4,.9,.62,0,"#ffffff");b.box(4.45,.92,Z+4.6,2.2,.05,.5,0,"#bfe6ff");                                                // 콘 쇼케이스
@@ -1693,7 +1746,9 @@ function buildRival(){
   b.box(0,.06,Z+.6,1.6,.04,.9,0,R.c);                                                                                                  // 발판
   mesh(b.geo(),MAT.vc,{parent:g});
   // 천장 등 · 안쪽 간판 · 벽 포스터
-  const lampM=new T.MeshBasicMaterial({color:0xffffff});[-3,0,3].forEach(x=>mesh(box(.5,.04,5.2),lampM,{x,y:3.38,z:Z+3.1,parent:g}));
+  const lampM=new T.MeshBasicMaterial({color:0xffffff});[1.2,2.6,4.0,5.4].forEach(z=>mesh(box(Wd-1.4,.03,.07),lampM,{y:3.38,z:Z+z,parent:g}));   // LED 줄
+  const neonM=new T.MeshBasicMaterial({color:new T.Color(R.c),toneMapped:false});
+  [-1,1].forEach(sd=>mesh(box(.04,.05,6.2),neonM,{x:sd*(Wd/2-.31),y:2.55,z:Z+3.2,parent:g}));mesh(box(Wd-.6,.05,.04),neonM,{y:2.3,z:Z+6.28,parent:g});
   W3.rivalSignIn=mesh(new T.PlaneGeometry(5,.94),new T.MeshBasicMaterial({map:toTex(rivalSignCanvas())}),{y:2.85,z:Z+6.28,ry:Math.PI,parent:g});
   const ip=toTex(posterCanvas("rival"));[[-5.68,Math.PI/2],[5.68,-Math.PI/2]].forEach(([x,ry])=>[1.6,4.2].forEach(z=>mesh(new T.PlaneGeometry(.9,1.26),new T.MeshBasicMaterial({map:ip}),{x,y:1.75,z:Z+z,ry,parent:g})));
   const glassM=new T.MeshLambertMaterial({color:R.glass,transparent:true,opacity:.35,depthWrite:false});
@@ -1724,7 +1779,7 @@ function drawRivalBoard(){
 function buildStore(tier){
   if(W3.store){scene.remove(W3.store);disposeTree(W3.store)}
   const LY=makeLayout(tier);LY.floors.forEach(L=>buildNav(L));W3.LY=LY;W3.liftHit=[];
-  const g=new T.Group();scene.add(g);W3.store=g;W3.floors=[];
+  const g=new T.Group();scene.add(g);W3.store=g;W3.floors=[];W3.bulbMat=null;
   buildExterior(g,LY);
   LY.floors.forEach(L=>{const F=buildFloor(L,LY);g.add(F.g);W3.floors.push(F)});
   W3.cur=0;showFloor(0);
@@ -1787,13 +1842,13 @@ function buildFloor(L,LY){
   const {W,D}=L,g=new T.Group();g.position.y=L.y0;
   const F={g,L,f:L.f};
   // 바닥 · 천장 · 벽 (안쪽 면만)
-  const ft=floorTex().clone();ft.needsUpdate=true;ft.repeat.set(W/1.2,D/1.2);ft.__own=true;
+  const ft=(L.tiny?floorTexOld():floorTexPC()).clone();ft.needsUpdate=true;ft.repeat.set(W/1.2,D/1.2);ft.__own=true;
   const fm=mLam(0xffffff,{map:ft});fm.__own=true;
   mesh(new T.PlaneGeometry(W,D),fm,{y:0,z:-D/2,rx:-Math.PI/2,parent:g});
-  const ct=ceilTex().clone();ct.needsUpdate=true;ct.repeat.set(W/1.2,D/1.2);ct.__own=true;
+  const ct=(L.tiny?ceilTexOld():ceilTexPC()).clone();ct.needsUpdate=true;ct.repeat.set(W/1.2,D/1.2);ct.__own=true;
   const cm=mLam(0xffffff,{map:ct});cm.__own=true;
   mesh(new T.PlaneGeometry(W,D),cm,{y:CEIL_H,z:-D/2,rx:Math.PI/2,parent:g});
-  const wt=wallTex();
+  const wt=L.tiny?wallTexOld():wallTexPC();
   const wallMat=(len)=>{const t=wt.clone();t.needsUpdate=true;t.repeat.set(len/3,1);t.__own=true;const m=mLam(0xffffff,{map:t});m.__own=true;return m};
   mesh(new T.PlaneGeometry(D,CEIL_H),wallMat(D),{x:-W/2,y:CEIL_H/2,z:-D/2,ry:Math.PI/2,parent:g});
   mesh(new T.PlaneGeometry(D,CEIL_H),wallMat(D),{x:W/2,y:CEIL_H/2,z:-D/2,ry:-Math.PI/2,parent:g});
@@ -1802,17 +1857,25 @@ function buildFloor(L,LY){
   const b=new GB();
   if(L.f>0){b.box(0,.45,-.03,W,.9,.06,0,"#ffffff",null,null,false,"k");b.box(0,(3.0+CEIL_H)/2,-.03,W,CEIL_H-3.0+.01,.06,0,"#ffffff",null,null,false,"k");
     mesh(new T.PlaneGeometry(W,2.1),MAT.glassDoor,{y:1.95,z:-.005,parent:g})}
-  // 천장 등 (인스턴스)
-  const lampGeo=box(1.2,.04,.3),nlx=Math.max(1,Math.floor(W/3.2)),nlz=Math.max(1,Math.floor(D/2.8)),lamps=new T.InstancedMesh(lampGeo,MAT.lamp,nlx*nlz);
-  const M=new T.Matrix4();let li=0;
-  for(let i=0;i<nlx;i++)for(let j=0;j<nlz;j++){M.makeTranslation(-W/2+(i+.5)*W/nlx,CEIL_H-.02,-D+(j+.5)*D/nlz);lamps.setMatrixAt(li++,M)}
-  lamps.frustumCulled=false;g.add(lamps);
+  const M=new T.Matrix4();
+  if(L.tiny)buildTinyProps(g,L);
+  else{
+    // 천장: 길쭉한 흰 LED 줄 · 벽: 빨간 네온 줄 · 뒷벽 빨간 띠 (진짜 PC방 느낌)
+    const nl=Math.max(2,Math.floor(D/2.2)),strips=new T.InstancedMesh(box(W-1.2,.03,.07),MAT.lamp,nl);
+    for(let j=0;j<nl;j++){M.makeTranslation(0,CEIL_H-.02,-D+(j+.5)*D/nl);strips.setMatrixAt(j,M)}strips.frustumCulled=false;g.add(strips);
+    const neon=MAT.neon;
+    mesh(box(.04,.05,D-.2),neon,{x:-W/2+.03,y:2.55,z:-D/2,parent:g});mesh(box(.04,.05,D-.2),neon,{x:W/2-.03,y:2.55,z:-D/2,parent:g});
+    mesh(box(W-.2,.05,.04),neon,{y:2.55,z:-D+.03,parent:g});
+    mesh(box(.04,.03,D-.2),MAT.neonCyan,{x:-W/2+.03,y:.12,z:-D/2,parent:g});mesh(box(.04,.03,D-.2),MAT.neonCyan,{x:W/2-.03,y:.12,z:-D/2,parent:g});
+    const bt=toTex(gamingBandCanvas(),{repeat:[Math.max(1,Math.round(W/4)),1]});bt.__own=true;const bm=new T.MeshBasicMaterial({map:bt,toneMapped:false});bm.__own=true;
+    mesh(new T.PlaneGeometry(W-.1,.75),bm,{y:2.95-.38+.04,z:-D+.012,parent:g});
+  }
   // 냉동고 (모양마다 인스턴스 하나)
   const chests=L.fixtures.filter(f=>f.type==="chest"),ups=L.fixtures.filter(f=>f.type==="upright");
   const tmpl=freezerTemplates();
   const place=(geo,mat,list,ox=0,oy=0,oz=0)=>{if(!list.length)return null;const im=new T.InstancedMesh(geo,mat,list.length);const q=new T.Quaternion(),s=new T.Vector3(1,1,1),p=new T.Vector3();
     list.forEach((fx,i)=>{q.setFromAxisAngle(new T.Vector3(0,1,0),fx.rot);p.set(fx.x,oy,fx.z);M.compose(p,q,s);im.setMatrixAt(i,M)});im.frustumCulled=false;g.add(im);return im};
-  F.chestMesh=place(tmpl.chest,MAT.vc,chests);F.chestList=chests;
+  F.chestMesh=place(L.tiny?tmpl.chestOld:tmpl.chest,MAT.vc,chests);F.chestList=chests;
   placeSeats(F);
   F.upMesh=place(tmpl.upright,MAT.vc,ups);F.upList=ups;
   place(tmpl.upGlow,MAT.glow,ups);
@@ -1825,8 +1888,7 @@ function buildFloor(L,LY){
   L.kiosks.forEach(k=>b.box(k.x-.05,.004,k.z,.7,.008,.9,0,"#ffd23f",null,null,false,"t"));
   mesh(b.geo(),MAT.vc,{parent:g});
   // 벽 장식: 포스터
-  const posters=["hot","50","sale"];
-  for(let i=0;i<Math.min(3,Math.floor(D/5));i++){const t=toTex(posterCanvas(posters[(i+L.f)%3]));t.__own=true;const pm=new T.MeshBasicMaterial({map:t});pm.__own=true;
+  for(let i=0;i<(L.tiny?0:Math.min(3,Math.floor(D/5)));i++){const t=toTex(proPosterCanvas(i+L.f));t.__own=true;const pm=new T.MeshBasicMaterial({map:t});pm.__own=true;
     mesh(new T.PlaneGeometry(.7,.98),pm,{x:-W/2+.01,y:2.05,z:-D+3+i*4.2,ry:Math.PI/2,parent:g})}
   // 아이스크림 · 가격표 (재고가 바뀌면 다시 만든다)
   F.items=mesh(new T.BufferGeometry(),MAT.vcTex,{parent:g});F.items.frustumCulled=false;
@@ -1838,12 +1900,16 @@ function buildFloor(L,LY){
 let TMPL=null;
 function freezerTemplates(){
   if(TMPL)return TMPL;
-  // PC 책상 판 (자리 2개짜리). 모니터 · 의자는 자리마다 따로 (seatTemplates)
+  // PC 책상 판 (자리 2개짜리): 하얀 책상 · 높은 하얀 칸막이 · 빨간 줄 (진짜 PC방처럼). 3평은 낡은 나무 책상
   const {L,D}=CHEST,c=new GB(),dy=.74;
-  c.box(0,dy,0,L,.04,D,0,"#3a3f4c");
-  [-L/2+.04,L/2-.04].forEach(x=>c.box(x,dy/2,0,.05,dy,D-.04,0,"#2a2e38"));
-  c.box(0,dy/2,-D/2+.03,L-.1,dy-.06,.03,0,"#2a2e38");
-  c.box(0,dy+.2,-D/2+.06,.03,.4,D*.55,0,"#55607a");
+  c.box(0,dy,0,L,.04,D,0,"#f3f4f7");
+  [-L/2+.02,L/2-.02].forEach(x=>{c.box(x,.6,0,.04,1.2,D,0,"#f7f8fa");c.box(x,1.04,D/2-.01,.045,.04,.02,0,"#ff2a4a")});   // 양쪽 높은 칸막이
+  c.box(0,.9,-D/2+.02,L,1.0,.04,0,"#f7f8fa");c.box(0,1.36,-D/2+.045,L-.08,.035,.01,0,"#ff2a4a",null,null,false,"f");     // 뒤판 + 빨간 줄
+  c.box(0,1.03,-.08,.04,.58,D*.62,0,"#f7f8fa");                                                                          // 가운데 칸막이
+  c.box(0,dy/2,-D/2+.06,L-.1,dy-.06,.03,0,"#e4e6ea");
+  const o=new GB();
+  o.box(0,dy,0,L,.04,D,0,"#8a6a44");[-L/2+.05,L/2-.05].forEach(x=>o.box(x,dy/2,0,.06,dy,D-.06,0,"#6b4f30"));o.box(0,dy/2,-D/2+.04,L-.12,dy-.08,.03,0,"#6b4f30");
+  o.box(.4,dy+.002,.15,.3,.004,.22,.3,"#5a3f22");o.box(-.6,dy+.003,-.2,.18,.004,.16,0,"#3a2a18");   // 컵 자국 · 얼룩
   const cg=new GB();cg.box(0,0,0,.01,.01,.01,0,"#000");
   // 세운 냉동고
   const u=new GB(),U=UPRIGHT;
@@ -1853,7 +1919,7 @@ function freezerTemplates(){
   [[-U.L/2+.03,1.0,.03],[U.L/2-.03,1.0,.03],[0,.26,U.L-.04],[0,1.75,U.L-.04]].forEach(([x,y,w],i)=>u.box(x,y,U.D/2-.01,i<2?w:w,i<2?1.5:.03,.03,0,"#9aa4b0"));
   const ug=new GB();ug.box(0,1.0,-U.D/2+.04,U.L-.06,1.5,.02,0,"#ffffff",null,null,false,"f");
   const ugl=new GB();ugl.plane(0,1.0,U.D/2-.005,U.L-.08,1.48,0,[0,0,1,1]);
-  TMPL={chest:c.geo(),chestGlass:cg.geo(),upright:u.geo(),upGlow:ug.geo(),upGlass:ugl.geo()};
+  TMPL={chest:c.geo(),chestOld:o.geo(),chestGlass:cg.geo(),upright:u.geo(),upGlow:ug.geo(),upGlass:ugl.geo()};
   return TMPL;
 }
 // 자리 하나: 모니터 · 키보드 · 본체 · 의자 (old: 3평 PC방의 배불뚝이 모니터 · 낡은 의자)
@@ -1864,15 +1930,22 @@ function seatTemplates(old){
   if(old){
     c.box(0,dy+.24,-D/2+.32,.46,.4,.42,0,"#d8d0b8");c.box(0,dy+.02,-D/2+.32,.3,.04,.26,0,"#c8c0a8");
     c.box(0,dy+.03,.1,.44,.03,.16,0,"#e2dccb");c.box(-.3,.24,-.05,.18,.44,.4,0,"#d8d0b8");
-    c.box(0,.44,cz,.44,.06,.42,0,"#6b4a2b");c.box(0,.72,cz+.2,.44,.5,.05,0,"#5a3a1a");c.box(0,.22,cz,.05,.44,.05,0,"#333");c.box(0,.03,cz,.36,.04,.36,0,"#333");
+    c.box(0,.44,cz,.44,.06,.42,0,"#6b4a2b");c.box(.08,.475,cz,.2,.005,.06,.3,"#c8c0a0",null,null,false,"t");c.box(0,.72,cz+.2,.44,.5,.05,0,"#5a3a1a");c.box(0,.22,cz,.05,.44,.05,0,"#333");c.box(0,.03,cz,.36,.04,.36,0,"#333");
     sc.box(0,dy+.25,-D/2+.32+.212,.36,.28,.004,0,"#ffffff",null,null,false,"f");
   }else{
-    c.box(0,dy+.36,-D/2+.16,.62,.38,.04,0,"#16141d");
-    c.box(0,dy+.1,-D/2+.2,.06,.18,.05,0,"#16141d");c.box(0,dy+.025,-D/2+.22,.24,.02,.16,0,"#16141d");
-    c.box(-.04,dy+.03,.08,.44,.02,.15,0,"#22252e");c.box(.3,dy+.03,.1,.06,.02,.1,0,"#22252e");
-    c.box(-.3,.24,-.05,.18,.44,.42,0,"#22252e");c.box(-.3,.4,.165,.12,.02,.004,0,"#43d17f",null,null,false,"f");
-    c.box(0,.44,cz,.46,.07,.44,0,"#e2483d");c.box(0,.74,cz+.21,.46,.56,.06,0,"#e2483d");c.box(0,.22,cz,.06,.44,.06,0,"#16141d");c.box(0,.03,cz,.4,.04,.4,0,"#16141d");
-    sc.box(0,dy+.36,-D/2+.185,.56,.32,.005,0,"#ffffff",null,null,false,"f");
+    c.box(0,dy+.38,-D/2+.2,.66,.4,.04,0,"#0d0e12");                                       // 모니터
+    c.box(0,dy+.1,-D/2+.24,.06,.2,.05,0,"#0d0e12");c.box(0,dy+.025,-D/2+.26,.26,.02,.16,0,"#0d0e12");
+    c.box(-.04,dy+.03,.08,.46,.02,.15,0,"#16171d");c.box(-.04,dy+.042,.015,.44,.004,.012,0,"#5ff0ff",null,null,false,"t");   // RGB 키보드
+    c.box(.32,dy+.03,.1,.06,.025,.1,0,"#16171d");
+    c.box(.36,dy+.2,-D/2+.2,.02,.4,.02,0,"#cfd2d8");c.box(.36,dy+.38,-D/2+.25,.03,.03,.1,0,"#cfd2d8");                     // 헤드셋 걸이
+    c.box(.36,dy+.3,-D/2+.31,.16,.03,.03,0,"#111");c.box(.29,dy+.2,-D/2+.31,.035,.18,.07,0,"#111");c.box(.43,dy+.2,-D/2+.31,.035,.18,.07,0,"#111");  // 헤드셋
+    c.box(-.32,.24,-.05,.2,.44,.42,0,"#16171d");c.box(-.32,.4,.165,.14,.015,.004,0,"#ff2a4a",null,null,false,"f");          // 본체 + 빨간 불빛
+    const cz=D/2+.36;                                                                     // 빨강 · 흰 게이밍 의자
+    c.box(0,.45,cz,.5,.08,.48,0,"#e01e3c");c.box(0,.82,cz+.22,.5,.74,.08,0,"#e01e3c");
+    c.box(-.17,.86,cz+.265,.06,.6,.005,0,"#ffffff",null,null,false,"f");c.box(.17,.86,cz+.265,.06,.6,.005,0,"#ffffff",null,null,false,"f");
+    c.box(-.26,.6,cz,.04,.22,.4,0,"#16171d");c.box(.26,.6,cz,.04,.22,.4,0,"#16171d");                                     // 팔걸이
+    c.box(0,.22,cz,.06,.44,.06,0,"#16171d");c.box(0,.03,cz,.44,.04,.44,0,"#16171d");
+    sc.box(0,dy+.38,-D/2+.225,.6,.34,.005,0,"#ffffff",null,null,false,"f");
   }
   return SEAT_T[k]={seat:c.geo(),screen:sc.geo()};
 }
@@ -1906,18 +1979,19 @@ function buildElevator(g,b,L){
 /* 계산대: 손님 쪽(+z) 앞판, 스캐너, 계산 화면, 카드 단말기 */
 function buildCounter(g,b,L){
   const C=L.counter,cx=C.cx,zc=(C.z0+C.z1)/2;
-  b.box(cx,.45,zc,2.4,.9,.7,0,"#ffffff",null,null,false,"tbklr");
-  b.box(cx,COUNTER_Y-.025,zc,2.52,.05,.84,0,"#f2e6d8");
+  const old=!!L.tiny;
+  b.box(cx,.45,zc,2.4,.9,.7,0,old?"#7a5a38":"#ffffff",null,null,false,"tbklr");
+  b.box(cx,COUNTER_Y-.025,zc,2.52,.05,.84,0,old?"#9a7a52":"#f2e6d8");
   // 스캐너 (빨간 십자 레이저)
   b.box(cx-.62,COUNTER_Y+.004,zc-.12,.32,.01,.24,0,"#22252c");
   // 계산 화면 (나를 본다)
   b.box(cx-1.06,COUNTER_Y+.08,zc-.22,.05,.16,.05,0,"#2a2d35");
-  b.box(cx+.58,COUNTER_Y+.003,zc+.12,1.16,.006,.5,0,"#ff9cc8",null,null,false,"t");   // 아이스크림 놓는 분홍 매트
+  b.box(cx+.58,COUNTER_Y+.003,zc+.12,1.16,.006,.5,0,old?"#4a7a5a":"#ff9cc8",null,null,false,"t");   // 아이스크림 놓는 분홍 매트
   // 카드 단말기 (손님 쪽)
   b.box(cx-.26,COUNTER_Y+.025,zc+.26,.1,.05,.14,0,"#e8eef4");b.box(cx-.26,COUNTER_Y+.052,zc+.27,.07,.004,.07,0,"#3a7bd5",null,null,false,"t");
   // 봉투 걸이
   b.box(cx-1.05,COUNTER_Y+.15,zc+.12,.02,.3,.02,0,"#9aa4b0");
-  const front=toTex(counterCanvas());front.__own=true;const fm=new T.MeshBasicMaterial({map:front});fm.__own=true;
+  const front=toTex(old?oldCounterCanvas():counterCanvas());front.__own=true;const fm=new T.MeshBasicMaterial({map:front});fm.__own=true;
   mesh(new T.PlaneGeometry(2.4,.9),fm,{x:cx,y:.45,z:C.z1+.002,parent:g});
   const lt=tex("laser",128,96,(x,w,h)=>{x.fillStyle="#050608";x.fillRect(0,0,w,h);x.strokeStyle="rgba(255,40,40,.95)";x.lineWidth=3;[[0,0,w,h],[w,0,0,h],[w/2,0,w/2,h],[0,h/2,w,h/2]].forEach(([a,b2,c,d])=>{x.beginPath();x.moveTo(a,b2);x.lineTo(c,d);x.stroke()})});
   W3.laser=mesh(new T.PlaneGeometry(.26,.18),new T.MeshBasicMaterial({map:lt,transparent:true,opacity:.55}),{x:cx-.62,y:COUNTER_Y+.011,z:zc-.12,rx:-Math.PI/2,parent:g});
@@ -2007,6 +2081,26 @@ function buildKiosk(F,k){
   mesh(new T.PlaneGeometry(.42,.62),new T.MeshBasicMaterial({map:TEX.kiosk,toneMapped:false}),{y:1.36,z:.041,parent:g});
   k.mesh=g;k.on=true;
 }
+
+/* 낡은 3평 PC방 소품: 깜빡이는 알전구 · 물 받는 양동이 · 거미줄 · 박스 · 삐뚤어진 종이 안내문 */
+function buildTinyProps(g,L){
+  const {W,D}=L,b=new GB();
+  b.box(.3,CEIL_H-.25,-D/2,.012,.5,.012,0,"#222");                                  // 전구 줄
+  W3.bulbMat=new T.MeshBasicMaterial({color:0xffe9a0});W3.bulbMat.__own=true;
+  mesh(new T.SphereGeometry(.07,10,8),W3.bulbMat,{x:.3,y:CEIL_H-.55,z:-D/2,parent:g});
+  // 양동이 (천장 얼룩 밑) + 박스 더미
+  mesh(new T.CylinderGeometry(.16,.13,.3,12),mLam(0x5a8ab0),{x:-1.4,y:.15,z:-D+.35,parent:g});
+  b.box(-1.85,.2,-D+.35,.42,.4,.42,.2,"#b08a5a");b.box(-1.83,.55,-D+.38,.36,.3,.36,-.15,"#c49a66");b.box(-1.85,.82,-D+.36,.3,.24,.3,.35,"#a07a4a");
+  b.box(W/2-.05,2.2,-.6,.02,.5,.5,0,"#e8e0c8");                                      // 오래된 시계 자리 (빈 액자)
+  mesh(b.geo(),MAT.vc,{parent:g});
+  const web=toTex(cobwebCanvas());web.__own=true;const wm=new T.MeshBasicMaterial({map:web,transparent:true,depthWrite:false,side:T.DoubleSide});wm.__own=true;
+  mesh(new T.PlaneGeometry(.8,.8),wm,{x:-W/2+.42,y:CEIL_H-.42,z:-D+.02,parent:g});
+  mesh(new T.PlaneGeometry(.8,.8),wm,{x:W/2-.02,y:CEIL_H-.42,z:-.5,ry:-Math.PI/2,rz:Math.PI/2,parent:g});
+  [["외상 사절","(진짜로)",-.6,-.12],["금연","...이었던 곳",.9,.18],["컴퓨터 1대","1시간 1,200원 · 라면 있음",-1.5,.06]].forEach(([t1,t2,x,rz])=>{
+    const t=toTex(oldSignCanvas(t1,t2));t.__own=true;const m=new T.MeshBasicMaterial({map:t});m.__own=true;mesh(new T.PlaneGeometry(.52,.26),m,{x,y:2.15,z:-D+.015,rz,parent:g})});
+}
+// 3평 알전구 깜빡깜빡
+function flickerBulb(now){if(!W3.bulbMat)return;const k=Math.sin(now*.013)+Math.sin(now*.031)>1.6||Math.random()<.01;W3.bulbMat.color.setHex(k?0x6a5a30:0xffe9a0)}
 /* ================= 낙서 레이어: 진짜 같은 세상 위에 그려지는 졸라맨의 손 =================
    선이 살짝 떨리게(보일링) 120ms 마다 흔들림 값을 바꾼다. 좌표는 화면 CSS 픽셀 */
 const OV={cv:null,ctx:null,W:1,H:1,boil:0,boilT:0};
@@ -3158,7 +3252,7 @@ function finishSale(C,total,extra=0){
   if(!state.talked.firstSale){state.talked.firstSale=1;setTimeout(()=>Talk.tell([
     {text:"첫 장사 성공! 근데 길 건너 펭귄네랑 손님을 나눠 먹어야 해...",mood:"sweat"},
     {text:"🏷 가격표(P)를 열거나 책상 위 요금표 · 냉장고 가격표를 눌러서 50원씩 바꿀 수 있어. 건너편보다 싸면 손님이 몰려와!",mood:"wink"},
-    {text:"대신 도매가보다 싸게 팔면 팔수록 손해야. 적당히! 위에 🍦 : 🐧 숫자가 오늘 손님 수야",mood:"happy"}
+    {text:"대신 도매가보다 싸게 팔면 팔수록 손해야. 적당히! 위 작은 모니터의 🖥 : 🐧 숫자가 오늘 손님 수야",mood:"happy"}
   ]),900)}
 }
 /* ---------- 금고: 거스름돈 ---------- */
@@ -3335,7 +3429,7 @@ function renderMenu(){
 function priceSummary(){
   const M=shareModel(),pct=v=>(v>=0?"":"+")+Math.abs(Math.round(v*100))+"%";
   return `<div class="pl-sum">📊 우리 가게는 평균보다 <b>${M.X.me>=0?pct(M.X.me)+" 싸게":pct(M.X.me)+" 비싸게"}</b> · ${rivalDef().ic} ${esc(rivalDef().short)} <b>${M.X.rv>=0?pct(M.X.rv)+" 싸게":pct(M.X.rv)+" 비싸게"}</b></div>
-    <div class="vsbar" title="지금 가격이면 지나가는 사람이 어디로 갈까"><i class="me" style="width:${(M.me*100).toFixed(0)}%">🍦 우리 ${(M.me*100).toFixed(0)}%</i><i class="rv" style="width:${(M.rv*100).toFixed(0)}%">${rivalDef().ic} ${(M.rv*100).toFixed(0)}%</i></div>`;
+    <div class="vsbar" title="지금 가격이면 지나가는 사람이 어디로 갈까"><i class="me" style="width:${(M.me*100).toFixed(0)}%">🖥 우리 ${(M.me*100).toFixed(0)}%</i><i class="rv" style="width:${(M.rv*100).toFixed(0)}%">${rivalDef().ic} ${(M.rv*100).toFixed(0)}%</i></div>`;
 }
 function renderPriceTab(B){
   const list=ICES.filter(unlocked);
@@ -3478,7 +3572,7 @@ function showReport(){
     <div class="ln"><span>발주 (도매가)</span><span class="neg">-${won(t.cost)}</span></div>
     <div class="ln t"><span>오늘 번 돈</span><span class="${profit>=0?"pos":"neg"}">${won(profit)}</span></div><hr>
     <div class="ln"><span>판 이용권 · 간식</span><span>${t.sold}개</span></div>
-    <div class="ln"><span>손님 🍦 우리 : ${rivalDef().ic} 건너편</span><span>${t.me} : ${t.rival}</span></div>
+    <div class="ln"><span>손님 🖥 우리 : ${rivalDef().ic} 건너편</span><span>${t.me} : ${t.rival}</span></div>
     <div class="vsbar"><i class="me" style="width:${(me*100).toFixed(0)}%">${tot?Math.round(me*100)+"%":""}</i><i class="rv" style="width:${tot?(100-me*100).toFixed(0):0}%"></i></div>
     ${best?`<div class="ln"><span>오늘의 1등</span><span>${esc(ICE[best[0]].name)} ${best[1]}개</span></div>`:""}
     <div class="ln"><span>비싸서 안 산 손님</span><span>${t.expensive}번</span></div>
@@ -3495,17 +3589,17 @@ function showReport(){
    진짜 같은 3D 길거리 · PC방 안 위에 낙서 졸라맨들. 장면마다 카메라와 움직임이 정해져 있다 */
 const OPENING=[
   {id:"snow",  ms:5400,text:"12월, 영하 15도. 길 건너 졸라맨 아이스크림 할인점... 오늘 손님 0명. 졸라맨은 눈사람이 되어 가고 있다."},
-  {id:"sale",  ms:5600,text:"졸라맨: \"아이스크림 1+1!! 아니 1+10!!!\" ...지나가던 비둘기도 안 쳐다본다."},
+  {id:"sale",  ms:5600,text:"졸라맨: \"아이스크림 1+1!! 아니 1+10!!! 아니 1+100!!!!\" ...지나가던 비둘기도 안 쳐다본다. (비둘기도 추움)"},
   {id:"smell", ms:5400,text:"그때 길 건너에서 따뜻한 바람과... 라면 냄새가 솔솔~ 졸라맨이 냄새를 따라 둥둥 떠간다."},
-  {id:"inside",ms:6200,text:"도착한 곳은... 3평짜리 낡은 PC방. 컴퓨터는 딱 한 대. 그것도 배불뚝이 모니터. 사장님은 졸고 있다."},
-  {id:"one",   ms:5200,text:"졸라맨: \"몸만 녹이고 갈 거야... 아니 지뢰찾기 딱 한 판만 하고 가야지~\""},
-  {id:"days",  ms:6000,text:"...그리고 3일 뒤. \"한 판만... 한 판만 더...\" (72시간째. 사장님은 아직도 졸고 있다)"},
-  {id:"bill",  ms:6000,text:"PC방 사장: \"(번쩍) 손님, 72시간에 라면 41개, 콜라 23캔. 합계 9만 8천 원입니다.\""},
+  {id:"inside",ms:6200,text:"도착한 곳은... 3평짜리 낡은 PC방. 컴퓨터는 딱 한 대. 그것도 배불뚝이 모니터. 천장에선 물이 똑똑, 사장님은 코를 골고, 바퀴벌레가 인사한다."},
+  {id:"one",   ms:5200,text:"졸라맨: \"몸만 녹이고 갈 거야... 아니 지뢰찾기 딱 한 판만~\" ...펑! 첫 칸에서 지뢰. \"...딱 한 판만 더.\""},
+  {id:"days",  ms:6000,text:"...그리고 3일 뒤. 수염이 자라고, 머리에 버섯이 났다. \"한 판만... 더...\" (72시간째. 사장님은 아직도 자고 있다)"},
+  {id:"bill",  ms:6000,text:"PC방 사장: \"(번쩍) 손님, 72시간에 라면 41개, 콜라 23캔. 합계 9만 8천 원입니다.\" 졸라맨: \"푸우웁!!\""},
   {id:"faint", ms:5000,text:"졸라맨의 지갑에는... 300원. (또?) 졸라맨, 3평 바닥에 납작. 바닥이 좁아서 다리가 문밖으로 나갔다."},
   {id:"deal",  ms:6200,text:"PC방 사장: \"돈 없으면... 길 건너 아이스크림 가게 사장이죠? 그 가게랑 이 PC방 바꿀래요? 컴퓨터 한 대에 월세는 좀 밀렸어요~\""},
   {id:"swap",  ms:5600,text:"교환 완료! 열쇠 받고 새 간판도 척! PC방 사장: \"아이스크림 가게는 팔아서 하와이 간다~ 알로하~\""},
   {id:"rival", ms:6200,text:"그런데 그 아이스크림 가게를 산 건... 펭귄?! 길 건너 '빙하 PC방' 오픈! 펭귄: \"꽥! 컴퓨터 100대에 RTX 9090이다! 너는 한 대지? 푸하하!\""},
-  {id:"pov",   ms:5600,text:"졸라맨: \"컴퓨터 한 대로 시작해서 4층짜리 PC방 빌딩까지 간다!!\" 첫 손님 입장! 이제부터 졸라맨의 눈으로! 내 손 보이지? ㅋㅋ"}
+  {id:"pov",   ms:6000,text:"졸라맨: \"컴퓨터 한 대로 시작해서 4층짜리 PC방 빌딩까지 간다!!\" 첫 손님 입장! ...할머니?! \"여기 고스톱 되나유?\" 이제부터 졸라맨의 눈으로!"}
 ];
 const HERO_LOOK={scarf:"#e2483d"}, HERO_SHOP={hat:"visor",hatColor:"#ff6fae",apron:"#4fd6c0"};
 const PENG_LOOK={penguin:true,hat:"crown",glasses:true}, BEAR_LOOK={bear:true,headFill:"#ffffff",scarf:"#e2483d",shirt:"#f4f4f4"};
@@ -3518,7 +3612,7 @@ const Op={i:1,t:0,fired:{},cast:null,list:OPENING,replay:false,
     const mk=(look,x,z,sc=1)=>{const o=makeDoodlePerson(look);o.position.set(x,.12,z);o.scale.setScalar(sc);scene.add(o);return o};
     // PC방 안 자리 (책상 앞 의자)
     const seats=L.secs.filter(s=>s.type==="chest").slice(0,1).map(s=>{const [fx,fz]=front(s.rot),r=CHEST.D/2+.34;return {x:s.cx+fx*r,z:s.cz+fz*r,cx:s.cx,cz:s.cz,fx,fz}});
-    const c={hero:mk(HERO_LOOK,-8,1.8),peng:mk(PENG_LOOK,1.3,RIVAL_Z-.6,1.05),owner:mk(OWNER_LOOK,dx+1,1.4,1.05),kid:mk(lookFor("student"),dx+8,1.6,.92),seats,
+    const c={hero:mk(HERO_LOOK,-8,1.8),peng:mk(PENG_LOOK,1.3,RIVAL_Z-.6,1.05),owner:mk(OWNER_LOOK,dx+1,1.4,1.05),kid:mk(lookFor("grandma"),dx+8,1.6,.9),seats,
       gamers:[]};
     c.owner.visible=false;c.kid.visible=false;c.gamers.forEach(g=>g.visible=false);
     // 바닥에 납작 붙은 졸라맨 (스티커)
@@ -3582,14 +3676,14 @@ const Op={i:1,t:0,fired:{},cast:null,list:OPENING,replay:false,
       case "smell":{const u=clamp(k/4.6,0,1);H.position.set(lerp(0,dx-.2,u),.47+Math.sin(k*3)*.12,lerp(RIVAL_Z-1.2,1.6,u));setPose(H,"walk",k*3,"love");H.rotation.y=Math.PI;
         cam(dx+4.5,2.2,lerp(10,6,u),lerp(0,dx,u),1.2,lerp(RIVAL_Z-1.2,1.6,u));this.once("s",200,()=>Snd.sparkle());break;}
       case "inside":{setPose(H,"look",k,"wow");setPose(ow,"sit",k,"dizzy",{sitY:-36*DP_S},"sit");cam(dx+.55,1.8,-.12,-.3,.9,-2.5);this.once("z",500,()=>Snd.tone(180,.6,"sine",.05));break;}
-      case "one":{setPose(H,"sit",k*2,"happy",sitP,"sit");setPose(ow,"sit",k,"dizzy",{sitY:-36*DP_S},"sit");cam(S0.x-1.25,1.75,S0.z+.55,S0.cx,1.0,S0.cz);this.once("m",400,()=>Snd.click());break;}
-      case "days":{setPose(H,"sit",k*12,k<1.5?"happy":"dizzy",sitP,"sit");setPose(ow,"sit",k,"dizzy",{sitY:-36*DP_S},"sit");cam(S0.x-1.2+Math.sin(k)*.05,1.7,S0.z+.5,S0.cx,1.0,S0.cz);
+      case "one":{setPose(H,"sit",k*2,k>2.4&&k<3.6?"scream":"happy",sitP,"sit");this.once("boom",2400,()=>{Snd.thud();Snd.noiseHit(300,.6,.4,"lowpass");CAMSHAKE=400});setPose(ow,"sit",k,"dizzy",{sitY:-36*DP_S},"sit");cam(S0.x-1.25,1.75,S0.z+.55,S0.cx,1.0,S0.cz);this.once("m",400,()=>Snd.click());break;}
+      case "days":{if(k>2&&!H.userData.dp.look.beard)H.userData.dp.look={...HERO_LOOK,beard:true};setPose(H,"sit",k*12,k<1.5?"happy":"dizzy",sitP,"sit");setPose(ow,"sit",k,"dizzy",{sitY:-36*DP_S},"sit");cam(S0.x-1.2+Math.sin(k)*.05,1.7,S0.z+.5,S0.cx,1.0,S0.cz);
         for(let i=0;i<3;i++)this.once("d"+i,800+i*1500,()=>Snd.tone(330-i*60,.3,"triangle",.06));break;}
       case "bill":{setPose(H,"sit",k,"shock",sitP,"sit");setPose(ow,k<1.2?"stand":"give",k*3,"happy",{item:"wallet"});
         cam(-1.7,2.3,-.35,S0.x-.4,1.0,S0.z);this.once("r",1000,()=>{for(let i=0;i<12;i++)Snd.tone(900+i*40,.04,"square",.02,i*.08)});break;}
       case "faint":{setPose(ow,"stand",k,"wow");cam(S0.x-.55,2.75,S0.z+.75+.01,S0.x-.55,0,S0.z+.75);this.once("sp",150,()=>{Snd.splat();CAMSHAKE=250});break;}
       case "deal":{setPose(H,"stand",k,k<3?"sad":"wow");setPose(ow,"point",k*2,"happy");cam(dx+.1,1.5,4.4,dx+.1,1.3,1.2);break;}
-      case "swap":{setPose(H,k<2.5?"stand":"cheer",k*8,"happy");setPose(ow,k<2.5?"give":"walk",k*5,"happy",{item:"suitcase"});
+      case "swap":{if(k>=2.5&&!ow.userData.dp.look.hawaii)ow.userData.dp.look={...OWNER_LOOK,shirt:"#ff6fae",hat:"visor",hatColor:"#ffcc2e",hawaii:1};setPose(H,k<2.5?"stand":"cheer",k*8,"happy");setPose(ow,k<2.5?"give":"walk",k*5,"happy",{item:"suitcase"});
         if(k>=2.5){ow.position.x=dx+.8+(k-2.5)*1.8;ow.rotation.y=Math.PI/2}
         this.once("sg",1800,()=>{W3.sign.material.map=c.pcSign;Snd.sparkle()});
         cam(dx+.1,1.8,4.8,dx,1.9,1.0);this.once("key",1000,()=>Snd.sparkle());this.once("f",2600,()=>Snd.fanfare());break;}
@@ -3634,7 +3728,47 @@ const Op={i:1,t:0,fired:{},cast:null,list:OPENING,replay:false,
     if(s.id==="swap"&&k>1.8&&k<3.2)outlinedText(ctx,"새 간판 척!",W*.5,H*.12,36,"#ff9cc8",INK,7);
     if(s.id==="swap"&&k>3)outlinedText(ctx,"알로하~ 🌺",W*.74,H*.3,32,"#ff9cc8",INK,6);
     if(s.id==="rival"){const sp=Math.sin(now*.02);sparkle(ctx,W*.55+sp*8,H*.28,14,"#ffcc2e");outlinedText(ctx,"컴퓨터 100대!! RTX 9090!!",W*.5,H*.1,40,"#9fd0ff",INK,8);if(k>2.6)outlinedText(ctx,"꽥꽥꽥!",W*.66,H*.32,30,"#fff",INK,6)}
+    this.gags(ctx,now,s.id,k,W,H);
     if(CAMSHAKE>0){CAMSHAKE-=16;camera.position.x+=(Math.random()-.5)*.06;camera.position.y+=(Math.random()-.5)*.06}
+  },
+  // 웃긴 낙서들 (눈사람 · 비둘기 · 바퀴벌레 · 지뢰 · 버섯 · 푸웁 · 비행기 · 컴퓨터 100대 · 할머니)
+  gags(ctx,now,id,k,W,H){
+    const c=this.cast,Hh=c.hero,head=o=>{const p=o.position;return toScreen(new T.Vector3(p.x,p.y+1.62*o.scale.y,p.z))};
+    if(id==="snow"&&Hh.visible){const q=head(Hh);if(!q.behind){const r=Math.max(10,Math.min(60,2600/Math.max(1,Math.hypot(camera.position.x-Hh.position.x,camera.position.z-Hh.position.z))/10));
+      ctx.save();ctx.fillStyle="#fff";ctx.strokeStyle=INK;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(q.x,q.y-r*.9,r*1.1,r*.45,0,Math.PI,TAU);ctx.fill();ctx.stroke();   // 머리 위 눈
+      ctx.fillStyle="#ff8a1f";ctx.beginPath();ctx.moveTo(q.x+r*.3,q.y);ctx.lineTo(q.x+r*1.6,q.y+r*.15);ctx.lineTo(q.x+r*.3,q.y+r*.3);ctx.closePath();ctx.fill();ctx.stroke();   // 당근 코
+      for(let i=0;i<3;i++){ctx.fillStyle="#d8f4ff";ctx.beginPath();ctx.moveTo(q.x-r*.4+i*r*.3,q.y+r*.45);ctx.lineTo(q.x-r*.32+i*r*.3,q.y+r*(1+i*.2));ctx.lineTo(q.x-r*.24+i*r*.3,q.y+r*.45);ctx.fill();ctx.stroke()}   // 고드름
+      ctx.restore();if(k>1.6)outlinedText(ctx,"⛄ (진짜 눈사람 됨)",q.x,q.y-r*2.2,22,"#fff",INK,5)}}
+    if(id==="sale"){const u=((k*.22)%1.4)-.2,x=W*u,y=H*.78;   // 지나가는 비둘기
+      if(k<4){ctx.save();ctx.translate(x,y);wobbleCircle(ctx,0,0,22,"#9aa1ab",3,2);wobbleCircle(ctx,18,-18,11,"#7a828c",3,4);circle(ctx,22,-20,2.5,INK);ctx.fillStyle="#e8913a";ctx.beginPath();ctx.moveTo(28,-18);ctx.lineTo(36,-15);ctx.lineTo(28,-13);ctx.fill();
+        wobbleLine(ctx,[[-4,20],[-4,32]],3,"#e8913a",1);wobbleLine(ctx,[[6,20],[6,32]],3,"#e8913a",2);ctx.restore();outlinedText(ctx,"구구 (무시)",x,y-48,20,"#fff",INK,5)}
+      else{const f=(k-4)*1.4;ctx.save();ctx.translate(W*.7+f*200,H*.6-f*260);wobbleCircle(ctx,0,0,18,"#9aa1ab",3,2);ctx.restore();outlinedText(ctx,"(쌩~)",W*.7+f*200,H*.5-f*260,22,"#fff",INK,5)}}
+    if(id==="smell"&&k>1.5){const q=head(Hh);if(!q.behind){outlinedText(ctx,"(침 줄줄)",q.x+40,q.y+30,18,"#9fd8ff",INK,4)}}
+    if(id==="inside"){const u=((k*.35)%1.2)-.1,bx=W*(1-u),by=H*.86;   // 바퀴벌레
+      if(k>1.2){ctx.save();ctx.translate(bx,by);ctx.fillStyle="#5a3a1a";ctx.beginPath();ctx.ellipse(0,0,16,9,0,0,TAU);ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=2;ctx.stroke();
+        for(let i=-1;i<=1;i++){const w=Math.sin(now*.05+i)*4;wobbleLine(ctx,[[i*7,6],[i*9+w,14]],2,INK,i+3);wobbleLine(ctx,[[i*7,-6],[i*9-w,-14]],2,INK,i+6)}wobbleLine(ctx,[[-16,0],[-26,-8]],1.5,INK,9);ctx.restore();
+        outlinedText(ctx,"바퀴: 어서 오세요~",bx,by-26,18,"#ffcc2e",INK,4)}
+      const dz=(now*.0012)%1;circle(ctx,W*.2,H*(.3+dz*.4),5,"#9fd8ff",INK,1.5);if(dz>.9)outlinedText(ctx,"똑...",W*.2,H*.74,20,"#9fd8ff",INK,4)}
+    if(id==="one"&&k>2.4&&k<3.8){const r=60+(k-2.4)*120;ctx.save();ctx.translate(W*.55,H*.45);ctx.fillStyle="#ffcc2e";ctx.strokeStyle=INK;ctx.lineWidth=5;ctx.beginPath();
+      for(let i=0;i<16;i++){const a=i/16*TAU,rr2=i%2?r*.55:r;ctx.lineTo(Math.cos(a)*rr2,Math.sin(a)*rr2)}ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();
+      outlinedText(ctx,"펑!!!",W*.55,H*.45,64,"#e2483d",INK,10);outlinedText(ctx,"(첫 칸이 지뢰)",W*.55,H*.62,24,"#fff",INK,5)}
+    if(id==="one"&&k>=3.8)outlinedText(ctx,"...딱 한 판만 더.",W*.5,H*.32,34,"#fff",INK,7);
+    if(id==="days"){ctx.save();ctx.translate(W*.84,H*.56);ctx.rotate(-.05);ctx.fillStyle="#fffdf2";rr(ctx,-50,-60,100,110,8);ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=4;ctx.stroke();
+      ctx.fillStyle="#e2483d";rr(ctx,-50,-60,100,26,8);ctx.fill();text(ctx,"12월",0,-46,16,"#fff");text(ctx,String(15+Math.min(3,Math.floor(k*.8))),0,8,44,INK);ctx.restore();
+      if(k>2.4){const q=head(Hh);if(!q.behind){ctx.save();ctx.translate(q.x,q.y-46);ctx.fillStyle="#e2483d";ctx.beginPath();ctx.ellipse(0,0,24,14,0,Math.PI,TAU);ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=3;ctx.stroke();
+        ctx.fillStyle="#fff";[[-10,-6],[4,-9],[12,-3]].forEach(([a,b])=>{ctx.beginPath();ctx.arc(a,b,3,0,TAU);ctx.fill()});ctx.fillStyle="#f3ead6";ctx.fillRect(-6,0,12,12);ctx.strokeRect(-6,0,12,12);ctx.restore();
+        outlinedText(ctx,"🍄 버섯 남",q.x+110,q.y-20,20,"#fff",INK,5)}}}
+    if(id==="bill"&&k>3.2&&k<4.6){outlinedText(ctx,"푸우웁!!",W*.3,H*.46,52,"#9fd8ff",INK,9);ctx.save();ctx.fillStyle="rgba(160,220,255,.85)";for(let i=0;i<14;i++){const a=-.6+i*.09,r=(k-3.2)*260;ctx.beginPath();ctx.arc(W*.3+Math.cos(a)*r,H*.5+Math.sin(a)*r*.5,5,0,TAU);ctx.fill()}ctx.restore()}
+    if(id==="faint"&&k>1.6){ctx.save();ctx.translate(W*.5,H*.5);ctx.rotate(.3);ctx.fillStyle="rgba(40,30,20,.75)";[[0,0],[30,40]].forEach(([a,b])=>{ctx.beginPath();ctx.ellipse(a,b,14,26,0,0,TAU);ctx.fill()});ctx.restore();outlinedText(ctx,"꾹 (지나가던 손님이 밟음)",W*.5,H*.38,22,"#fff",INK,5)}
+    if(id==="deal"){[["비 샘 → 양동이 포함",.8,.52],["바퀴벌레 1마리 (무료)",.8,.6]].forEach(([t2,x,y],i)=>{if(k>.8+i*.9)outlinedText(ctx,t2,W*x,H*y,22,"#fff",INK,5)})}
+    if(id==="swap"&&k>2.6){const f=(k-2.6)/2.4,x=lerp(-80,W+80,f),y=H*.12;ctx.save();ctx.translate(x,y);ctx.fillStyle="#fff";ctx.strokeStyle=INK;ctx.lineWidth=3;
+      ctx.beginPath();ctx.ellipse(0,0,46,10,0,0,TAU);ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(-6,0);ctx.lineTo(-20,-26);ctx.lineTo(6,0);ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(-36,0);ctx.lineTo(-46,-14);ctx.lineTo(-30,0);ctx.fill();ctx.stroke();ctx.restore();
+      wobbleLine(ctx,[[x-50,y],[x-110,y+4]],2,INK,3);ctx.fillStyle="#fff8d0";rr(ctx,x-210,y-10,100,22,4);ctx.fill();ctx.stroke();text(ctx,"하와이행 ✈",x-160,y+1,14,INK)}
+    if(id==="rival"&&k>1){const q=toScreen(new T.Vector3(0,1.3,RIVAL_Z-.3));if(!q.behind){const n=Math.min(10,Math.floor((k-1)*5));
+      for(let i=0;i<n;i++){const x=q.x-120+(i%5)*60,y=q.y-40-Math.floor(i/5)*40-(i===n-1?(1-((k*5)%1))*80:0);ctx.fillStyle="#0d0e12";rr(ctx,x-22,y-16,44,30,4);ctx.fill();ctx.strokeStyle="#5ff0ff";ctx.lineWidth=2;ctx.stroke();ctx.fillStyle="#cfd6e0";ctx.fillRect(x-4,y+14,8,6)}
+      if(k>3.4)outlinedText(ctx,"너는 한 대지? 푸하하!",W*.62,H*.42,28,"#fff",INK,6)}}
+    if(id==="pov"&&k>2.4){const kd=c.kid,q=head(kd);if(!q.behind){ctx.save();ctx.fillStyle="#fffdf7";ctx.strokeStyle=INK;ctx.lineWidth=3;rr(ctx,q.x-110,q.y-86,220,44,12);ctx.fill();ctx.stroke();ctx.restore();text(ctx,"여기 고스톱 되나유?",q.x,q.y-64,18,INK)}
+      if(k>4)outlinedText(ctx,"...됩니다!!",W*.5,H*.3,40,"#ffcc2e",INK,8)}
   }
 };
 // 눈 내리는 낙서 (길거리)
@@ -4089,7 +4223,7 @@ function frameBody(now){
     if(Math.random()<dt/2500)spawnWalker(Math.random()<.5);
     stepWalkers(dt);stepDoors(dt);drawPeople(now);renderer.render(scene,camera);drawSnow(ctx,now,.8);
   }else if(Scr.name==="opening"){
-    Op.step(dt);stepWalkers(dt);stepDoors(dt);stepItems(dt);HANDS.step(dt);drawPeople(now);renderer.render(scene,camera);Op.overlay(ctx,now);HANDS.draw(ctx);
+    Op.step(dt);flickerBulb(now);stepWalkers(dt);stepDoors(dt);stepItems(dt);HANDS.step(dt);drawPeople(now);renderer.render(scene,camera);Op.overlay(ctx,now);HANDS.draw(ctx);
   }else if(Scr.name==="game"){
     const paused=!$("modal").hidden||GAME.building;
     if(!paused){stepTweens(dt);stepWaits(dt);stepGame(dt);stepWalkers(dt);stepPenguinHelper(dt);stepRival(dt)}
@@ -4097,7 +4231,7 @@ function frameBody(now){
     stepDoors(dt);stepItems(dt);HANDS.step(dt);
     drawPeople(now);
     renderer.render(scene,camera);
-    drawGuides(ctx,now);drawJinFx(ctx,now);drawRivalHp(ctx);if(PLAYER.outside()&&!inRival())drawSnow(ctx,now,.7);
+    drawGuides(ctx,now);drawJinFx(ctx,now);drawRivalHp(ctx);if(PLAYER.outside()&&!inRival())drawSnow(ctx,now,.7);flickerBulb(now);
     crosshair(ctx);HANDS.draw(ctx);
     stepHover(now);drawHoverLabel(ctx);drawFloats(ctx,dt);
     renderBubbles();
