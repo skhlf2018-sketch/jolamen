@@ -3594,7 +3594,7 @@ const OPENING=[
   {id:"inside",ms:6200,text:"도착한 곳은... 3평짜리 낡은 PC방. 컴퓨터는 딱 한 대. 그것도 배불뚝이 모니터. 천장에선 물이 똑똑, 사장님은 코를 골고, 바퀴벌레가 인사한다."},
   {id:"one",   ms:5200,text:"졸라맨: \"몸만 녹이고 갈 거야... 아니 지뢰찾기 딱 한 판만~\" ...펑! 첫 칸에서 지뢰. \"...딱 한 판만 더.\""},
   {id:"days",  ms:6000,text:"...그리고 3일 뒤. 수염이 자라고, 머리에 버섯이 났다. \"한 판만... 더...\" (72시간째. 사장님은 아직도 자고 있다)"},
-  {id:"bill",  ms:6000,text:"PC방 사장: \"(번쩍) 손님, 72시간에 라면 41개, 콜라 23캔. 합계 9만 8천 원입니다.\" 졸라맨: \"푸우웁!!\""},
+  {id:"bill",  ms:7400,text:"PC방 사장: \"(번쩍) 손님, 72시간에 라면 91,738개, 소떡소떡 1,022개, 그 밖의 각종 메뉴 92,738개. 합계 1038억 2439만 8283원입니다.\" 졸라맨: \"푸우웁!!\""},
   {id:"faint", ms:5000,text:"졸라맨의 지갑에는... 300원. (또?) 졸라맨, 3평 바닥에 납작. 바닥이 좁아서 다리가 문밖으로 나갔다."},
   {id:"deal",  ms:6200,text:"PC방 사장: \"돈 없으면... 길 건너 아이스크림 가게 사장이죠? 그 가게랑 이 PC방 바꿀래요? 컴퓨터 한 대에 월세는 좀 밀렸어요~\""},
   {id:"swap",  ms:5600,text:"교환 완료! 열쇠 받고 새 간판도 척! PC방 사장: \"아이스크림 가게는 팔아서 하와이 간다~ 알로하~\""},
@@ -3715,9 +3715,10 @@ const Op={i:1,t:0,fired:{},cast:null,list:OPENING,replay:false,
       const day=Math.floor(k*1.2)%2;outlinedText(ctx,day?"🌙":"☀",W*.18,H*.2,46,"#fff",INK,4);
       outlinedText(ctx,`${Math.min(72,Math.floor(k*14))}시간째`,W*.5,H*.16,44,"#fff",INK,8);
       if(k>2.5)outlinedText(ctx,"한 판만... 더...",W*.5,H*.26,28,"#9fd8ff",INK,6)}
-    if(s.id==="bill"&&k>.9){const u=clamp((k-.9)/1.8,0,1),x=W*.62,y0=H*.12,h=(H*.82)*u;ctx.fillStyle="#fffdf2";rr(ctx,x-80,y0,160,h+20,6);ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=4;ctx.stroke();
-      ["PC 이용 72시간","라면 x41","콜라 x23","핫바 x9","라면 x41 (또)"].forEach((l,i)=>{const yy=y0+30+i*30;if(yy<y0+h)text(ctx,l,x,yy,16,INK)});
-      if(u>=1){outlinedText(ctx,"합계 98,000원",x,y0+h-10,24,"#e2483d",INK,5);outlinedText(ctx,"!!!!",W*.3,H*.3,60,"#fff",INK,10)}}
+    if(s.id==="bill"&&k>.9){const u=clamp((k-.9)/1.8,0,1),x=W*.64,y0=H*.06,h=(H*.86)*u;ctx.fillStyle="#fffdf2";rr(ctx,x-140,y0,280,h+20,6);ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=4;ctx.stroke();
+      ["PC 이용 72시간","라면 x91,738","소떡소떡 x1,022","콜라 · 핫바 · 과자 ...","그 밖의 각종 메뉴 x92,738","- - - - - - - - - -"].forEach((l,i)=>{const yy=y0+28+i*28;if(yy<y0+h)text(ctx,l,x,yy,16,INK)});
+      if(u>=1){const ty=y0+28+6*28;text(ctx,"합계",x,ty+4,18,INK);outlinedText(ctx,"103,824,398,283원",x,ty+34,26,"#e2483d",INK,5);text(ctx,"(1038억 2439만 8283원)",x,ty+62,15,"#5a4a3a");text(ctx,"감사합니다 ♥ 또 오세요",x,ty+92,14,"#5a4a3a");
+        outlinedText(ctx,"!!!!",W*.3,H*.3,60,"#fff",INK,10);if(k>2.9)outlinedText(ctx,"(72시간에...?)",W*.3,H*.4,24,"#ffcc2e",INK,5)}}
     if(s.id==="faint"){outlinedText(ctx,"300원",W*.5,H*.22,46,"#ffcc2e",INK,8);outlinedText(ctx,"납작",W*.5+Math.sin(now*.01)*4,H*.72,54,"#fff",INK,10);outlinedText(ctx,"(방이 좁다)",W*.5,H*.82,24,"#ffcc2e",INK,5)}
     if(s.id==="deal"&&k>1.4){outlinedText(ctx,"월세 밀림",W*.7,H*.4,26,"#e2483d",INK,6)}
     if(s.id==="deal"&&k>2.5){outlinedText(ctx,"🏝 하와이",W*.72,H*.24,34,"#4fd6c0",INK,6);outlinedText(ctx,"?!",W*.32,H*.3,60,"#fff",INK,10)}
@@ -3758,7 +3759,7 @@ const Op={i:1,t:0,fired:{},cast:null,list:OPENING,replay:false,
       if(k>2.4){const q=head(Hh);if(!q.behind){ctx.save();ctx.translate(q.x,q.y-46);ctx.fillStyle="#e2483d";ctx.beginPath();ctx.ellipse(0,0,24,14,0,Math.PI,TAU);ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=3;ctx.stroke();
         ctx.fillStyle="#fff";[[-10,-6],[4,-9],[12,-3]].forEach(([a,b])=>{ctx.beginPath();ctx.arc(a,b,3,0,TAU);ctx.fill()});ctx.fillStyle="#f3ead6";ctx.fillRect(-6,0,12,12);ctx.strokeRect(-6,0,12,12);ctx.restore();
         outlinedText(ctx,"🍄 버섯 남",q.x+110,q.y-20,20,"#fff",INK,5)}}}
-    if(id==="bill"&&k>3.2&&k<4.6){outlinedText(ctx,"푸우웁!!",W*.3,H*.46,52,"#9fd8ff",INK,9);ctx.save();ctx.fillStyle="rgba(160,220,255,.85)";for(let i=0;i<14;i++){const a=-.6+i*.09,r=(k-3.2)*260;ctx.beginPath();ctx.arc(W*.3+Math.cos(a)*r,H*.5+Math.sin(a)*r*.5,5,0,TAU);ctx.fill()}ctx.restore()}
+    if(id==="bill"&&k>3.6&&k<5.2){outlinedText(ctx,"푸우웁!!",W*.3,H*.52,52,"#9fd8ff",INK,9);ctx.save();ctx.fillStyle="rgba(160,220,255,.85)";for(let i=0;i<14;i++){const a=-.6+i*.09,r=(k-3.6)*260;ctx.beginPath();ctx.arc(W*.3+Math.cos(a)*r,H*.5+Math.sin(a)*r*.5,5,0,TAU);ctx.fill()}ctx.restore()}
     if(id==="faint"&&k>1.6){ctx.save();ctx.translate(W*.5,H*.5);ctx.rotate(.3);ctx.fillStyle="rgba(40,30,20,.75)";[[0,0],[30,40]].forEach(([a,b])=>{ctx.beginPath();ctx.ellipse(a,b,14,26,0,0,TAU);ctx.fill()});ctx.restore();outlinedText(ctx,"꾹 (지나가던 손님이 밟음)",W*.5,H*.38,22,"#fff",INK,5)}
     if(id==="deal"){[["비 샘 → 양동이 포함",.8,.52],["바퀴벌레 1마리 (무료)",.8,.6]].forEach(([t2,x,y],i)=>{if(k>.8+i*.9)outlinedText(ctx,t2,W*x,H*y,22,"#fff",INK,5)})}
     if(id==="swap"&&k>2.6){const f=(k-2.6)/2.4,x=lerp(-80,W+80,f),y=H*.12;ctx.save();ctx.translate(x,y);ctx.fillStyle="#fff";ctx.strokeStyle=INK;ctx.lineWidth=3;
